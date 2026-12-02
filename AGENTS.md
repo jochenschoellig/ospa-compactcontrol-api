@@ -37,3 +37,18 @@ Instructions for AI coding agents. Two cases: you are **using** this API to buil
   that reason.
 - Examples and tools: Python 3.9+, standard library only. After a change, run the simulator and the examples
   against it (see `.github/workflows/check.yml`).
+
+## Versions and releases
+
+- **Semantic Versioning** for the documented knowledge and the specs, `0.x` for now:
+  - **PATCH**: corrections and wording.
+  - **MINOR**: new knowledge, e.g. a newly verified command, a clarified datapoint, new examples or tools.
+  - **MAJOR**: changes users of the specs must adapt to, e.g. renamed fields in `spec/datapoints.json`, in the
+    JSON Schema or in `spec/asyncapi.yaml`.
+- Release only for real news, not after every commit. Until then, changes collect under `[Unreleased]` in
+  `CHANGELOG.md`.
+- **Releasing `X.Y.Z`**: move `[Unreleased]` into `## [X.Y.Z] - <date>` and update the compare links at the
+  bottom; set `info.version` in `spec/asyncapi.yaml` to `X.Y.Z` (`tools/generate.py --check` verifies that it
+  matches the latest version in the changelog); commit to `main`; then
+  `git tag -a vX.Y.Z -m "X.Y.Z"`, `git push origin vX.Y.Z` and
+  `gh release create vX.Y.Z --title "X.Y.Z" --notes "$(python3 -I tools/changelog_section.py X.Y.Z)"`.

@@ -4,6 +4,8 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Added
 
 - Protocol, datapoints, commands, behavior, client guide, safety and open questions, based on the reference written
@@ -20,3 +22,6 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
   temporarily on/off, cover open/close. Pressing the same cover direction again stops it; the web app's stop frame
   does not.
 - Light scene speed: 0 is slow, 255 is fast.
+
+[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/releases/tag/v0.1.0

@@ -148,6 +148,16 @@ def check_examples(catalog):
     return problems
 
 
+def version_problems():
+    """spec/asyncapi.yaml must carry the latest version of CHANGELOG.md."""
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    released = re.search(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.M)
+    spec = re.search(r"^  version: *'?([^'\n]+)'?$", (ROOT / "spec" / "asyncapi.yaml").read_text(encoding="utf-8"), re.M)
+    if released and spec and released.group(1) != spec.group(1).strip():
+        return [f"spec/asyncapi.yaml info.version {spec.group(1)} differs from CHANGELOG.md {released.group(1)}"]
+    return []
+
+
 def main():
     check = "--check" in sys.argv[1:]
     catalog = load()
@@ -162,7 +172,7 @@ def main():
             stale.append(path.relative_to(ROOT))
             if not check:
                 path.write_text(content, encoding="utf-8")
-    problems = check_examples(catalog)
+    problems = check_examples(catalog) + version_problems()
     for problem in problems:
         print(problem, file=sys.stderr)
     if check and stale:
