@@ -22,9 +22,7 @@ Known gaps. Observations from other installations and firmware versions are welc
 
 ## Connection
 
-- Whether idle connections without heartbeat are closed, and after how long.
-- How many clients can be connected at once.
-- Whether the controller checks the `Origin` header.
+- Whether any message from the client resets the idle timeout, or only the heartbeat.
 
 ## Devices
 

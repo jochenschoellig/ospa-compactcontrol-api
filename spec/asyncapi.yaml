@@ -83,7 +83,7 @@ operations:
     action: send
     channel:
       $ref: '#/channels/user'
-    summary: Every 10 seconds. The controller does not answer.
+    summary: Every 10 seconds. The controller does not answer, but closes a connection after about 5 minutes without any message.
     messages:
       - $ref: '#/channels/user/messages/heartbeat'
   sendCommand:

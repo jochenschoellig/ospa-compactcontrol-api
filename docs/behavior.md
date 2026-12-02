@@ -77,5 +77,6 @@ Travel times differ per installation; let users set it if your client estimates 
 
 ## Connection
 
-- The controller does not answer the heartbeat.
+- The controller does not answer the heartbeat, but closes a connection after about 5 minutes without any message
+  from the client.
 - The web app reconnects every 3 seconds after a connection loss, without limit.

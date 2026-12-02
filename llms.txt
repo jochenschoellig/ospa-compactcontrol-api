@@ -5,7 +5,8 @@
 > sends {"accessKey":"<digits>"}, the client answers {"accessKeyBack": lowercase_hex(sha1(accessKey + password))}
 > (password often empty), the controller answers {"accessAllowed":true}, then sends the full state (77 datapoints,
 > keys prefixed with "m_", two messages) and afterwards only changes. Heartbeat every 10 s:
-> {"code":200,"msg":"heartbeat"}. Write by sending {"m_<datapoint>": value}; the controller confirms by pushing the
+> {"code":200,"msg":"heartbeat"} (without it the connection is closed after about 5 minutes; at most four
+> connections at once). Write by sending {"m_<datapoint>": value}; the controller confirms by pushing the
 > value back, there are no error messages. Commands switch real equipment; cover commands can be life-threatening
 > and must never be sent without a human who sees the pool confirming each one.
 

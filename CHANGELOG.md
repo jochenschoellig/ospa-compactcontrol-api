@@ -4,6 +4,15 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- The controller accepts at most four connections at the same time; a fifth TCP connection times out.
+- The controller does not check the `Origin` header.
+- The controller closes a connection after about 5 minutes without a message from the client; the heartbeat keeps
+  it open.
+- Simulator: at most four connections at once, and closes connections after 5 minutes without a message, like the
+  real controller.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added

@@ -26,6 +26,10 @@ As documented in [docs/](../docs/):
 - Cover: reports only the last button pressed, every press as its own message, and the web app's stop frame clears
   the button. There is no movement to simulate, because the real controller reports none.
 - Ignores undocumented writes (it logs them), because the real controller's reaction is unknown.
+- Accepts at most four connections at once. A fifth gets no answer and times out, like on the real controller
+  (where already the TCP connection times out).
+- Closes a connection after 5 minutes without a message from the client, like the real controller. Send the
+  heartbeat.
 
 ## What it does not do
 

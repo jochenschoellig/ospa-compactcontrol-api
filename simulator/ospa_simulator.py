@@ -7,8 +7,9 @@
     python3 simulator/ospa_simulator.py --ignore-writes    never confirm a write (test your timeouts)
 
 It behaves like the real controller as documented in ../docs: login challenge, full state to every client on
-every login, deltas, confirmation of writes by broadcasting the new values, the filter pump sequence, and a cover
-that only reports the last button pressed. Every frame it receives is logged.
+every login, deltas, confirmation of writes by broadcasting the new values, the filter pump sequence, a cover
+that only reports the last button pressed, at most four connections at once, and closing connections after 5 minutes
+without a message from the client (send the heartbeat). Every frame it receives is logged.
 """
 import argparse
 import base64
@@ -24,6 +25,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOGIN = ROOT / "examples" / "messages" / "login.jsonl"
 GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+MAX_CONNECTIONS = 4  # the real controller accepts no fifth connection
+IDLE_TIMEOUT = 300  # seconds without a message from the client, then the real controller closes the connection
 
 COVER_OPEN = [1, 2, 1, 0, 0, 0, 15684]
 COVER_CLOSE = [1, 2, 0, 0, 1, 0, 23547861]
@@ -147,6 +150,7 @@ class Controller:
         try:
             if not client.handshake():
                 return
+            client.sock.settimeout(IDLE_TIMEOUT)  # recv() then raises socket.timeout, an OSError: the connection closes
             with self.lock:
                 self.clients.append(client)
             challenge = str(int(time.time()) - 900_000_000)  # rises by one per second, like the real one
@@ -289,11 +293,30 @@ def main():
     log(f"simulated controller on ws://{args.host}:{args.port}/user"
         + (" (password set)" if args.password else "") + (" (summer)" if args.summer else "")
         + (" (ignoring writes)" if args.ignore_writes else ""))
+    connections = threading.BoundedSemaphore(MAX_CONNECTIONS)
+
+    def handle(sock, name):
+        if not connections.acquire(blocking=False):
+            # The real controller does not accept a fifth connection: the client's connect times out. The closest a
+            # listening socket can get: accept, never answer, and let the client time out.
+            log(f"{name}: refused, already {MAX_CONNECTIONS} connections (no answer, the client will time out)")
+            try:
+                sock.settimeout(30)
+                while sock.recv(4096):
+                    pass
+            except OSError:
+                pass
+            sock.close()
+            return
+        try:
+            controller.serve(Client(sock, name))
+        finally:
+            connections.release()
+
     try:
         while True:
             sock, address = server.accept()
-            client = Client(sock, f"{address[0]}:{address[1]}")
-            threading.Thread(target=controller.serve, args=(client,), daemon=True).start()
+            threading.Thread(target=handle, args=(sock, f"{address[0]}:{address[1]}"), daemon=True).start()
     except KeyboardInterrupt:
         pass
 

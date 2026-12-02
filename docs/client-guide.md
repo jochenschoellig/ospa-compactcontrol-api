@@ -11,7 +11,8 @@ a native app for this controller.
 - [ ] Keep one dictionary of all datapoints, strip `m_`, merge every message.
 - [ ] Accept a full state at any time (another client logged in).
 - [ ] Send `{"code":200,"msg":"heartbeat"}` every 10 seconds.
-- [ ] Reconnect 3 seconds after a connection loss.
+- [ ] Reconnect 3 seconds after a connection loss. Keep one connection per client and close it when done: the
+      controller accepts only four at once.
 - [ ] Show water values only while `WasserwerteGueltig` is `true`.
 - [ ] Ignore unknown datapoints and tolerate other value types.
 - [ ] Wait for the confirmation of every write; time out after a few seconds.

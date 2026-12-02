@@ -22,8 +22,8 @@ This documentation keeps the original names and explains them.
 ## Transport
 
 - **Port 56525, path `/user`**: a standard RFC 6455 WebSocket. All data and commands go through it.
-  The web app sends `Origin: http://<controller-ip>`. Whether the controller checks it is unknown; send it if your
-  library allows.
+  The web app sends `Origin: http://<controller-ip>`. The controller does not check it: the login works without an
+  `Origin` header and with a foreign one.
 - **Port 80**: the controller's own web app (`/`, `/assets/*.js`, `/assets/*.css`, `/manifest.json`, `/icons/*`).
   The server identifies as `Server: CPU482` and sends gzip-compressed files even when not asked to
   (use `curl --compressed`). It has no API.
@@ -101,7 +101,10 @@ Send every 10 seconds, like the web app:
 {"code":200,"msg":"heartbeat"}
 ```
 
-The controller does not answer it. Whether it closes idle connections without heartbeat is unknown, so send it.
+The controller does not answer it, but it needs it: **a connection from which the controller receives nothing
+for about 5 minutes is closed** (TCP reset). In two tests a connection without heartbeat was closed after
+4.6–5.3 minutes, while a connection next to it that sent a heartbeat every 30 s stayed open. Send it every
+10 seconds like the web app; anything well below 5 minutes works.
 
 ## Messages
 
@@ -120,7 +123,12 @@ as AsyncAPI is [`spec/asyncapi.yaml`](../spec/asyncapi.yaml).
 
 ## Several clients
 
-- Several clients can be connected at the same time (observed with a script next to the web app and with two scripts).
+- **At most four connections at the same time.** On the tested installation four clients were logged in at once;
+  a fifth TCP connection to port 56525 was not accepted and timed out (tested twice). The limit counts every
+  connection, including the web app and other apps *(inferred: the limit applies to TCP connections)*. Once a connection closed, a new one worked again at once.
+- So **close connections you no longer need**, and do not keep several per client. A client that leaks
+  connections can lock out the web app. A network scan (see [Discovery](#discovery)) also holds a connection for a
+  moment.
 - **Every login sends the full state to all clients.** When anyone opens the web app or another client connects,
   every connected client receives both full-state messages again.
 - **Every change is pushed to all clients**, no matter which client caused it. The controller does not say who

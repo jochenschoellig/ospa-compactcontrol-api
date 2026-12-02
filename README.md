@@ -25,7 +25,7 @@ machine-readable spec, recorded messages, a dependency-free Python client and a 
 | Messages | One flat JSON object per text frame |
 | Login | Receive `{"accessKey":"848873933"}`, answer `{"accessKeyBack": sha1_hex(accessKey + password)}`, receive `{"accessAllowed":true}`. The password is often empty. |
 | Reading | Then the full state arrives (77 datapoints in two messages), later only changes: `{"m_TempIst_1_2":20.3}`. Strip `m_`, merge into one dictionary. |
-| Keep-alive | Send `{"code":200,"msg":"heartbeat"}` every 10 s. No answer. |
+| Keep-alive | Send `{"code":200,"msg":"heartbeat"}` every 10 s. No answer, but without it the controller closes the connection after about 5 minutes. |
 | Writing | Send a datapoint with its new value: `{"m_TempSoll_1":28.2}`. The controller confirms by pushing the value back to all clients. No error messages. |
 | Datapoints | German names from the firmware: `TempIst_1_2` actual temperature, `WasserwerteGueltig` water values valid, `Uws1SchwimmbeckenEin` light on, … |
 
