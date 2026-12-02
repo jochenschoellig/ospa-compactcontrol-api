@@ -1,0 +1,27 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Generated files up to date, examples match the catalog
+        run: python3 tools/generate.py --check
+      - name: Python examples and simulator compile
+        run: python3 -m py_compile examples/python/*.py simulator/*.py tools/*.py
+      - name: Client against the simulator
+        run: |
+          python3 simulator/ospa_simulator.py --password secret &
+          sleep 1
+          cd examples/python
+          OSPA_PASSWORD=secret python3 ospa.py state 127.0.0.1 > state.json
+          python3 -c "import json; assert len(json.load(open('state.json'))) == 77"
+          python3 set_target_temperature.py 127.0.0.1 28.2 --password secret --yes

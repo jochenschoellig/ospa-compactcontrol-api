@@ -1,0 +1,639 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jochenschoellig/ospa-compactcontrol-api/spec/state.schema.json",
+  "title": "Ospa-CompactControl Web S state message",
+  "description": "A state message from the controller: a flat object of datapoints, each key prefixed with 'm_'. The full state after a login has all datapoints (split over two messages), later messages only the changed ones. Generated from spec/datapoints.json; do not edit.",
+  "type": "object",
+  "properties": {
+    "m_WasserwerteGueltig": {
+      "type": "boolean",
+      "description": "Water values are valid. The probes only measure while the filter pump runs; show the four values only while this is true.",
+      "examples": [
+        false
+      ]
+    },
+    "m_TempIst_1_2": {
+      "type": "number",
+      "description": "Actual water temperature, one decimal. Unit: °C.",
+      "examples": [
+        20.2
+      ]
+    },
+    "m_TempSoll_1": {
+      "type": "number",
+      "description": "Target water temperature. Range 3–38 °C, step 0.2 °C. Unit: °C. Writable (verified).",
+      "examples": [
+        5.0
+      ]
+    },
+    "m_pHIst": {
+      "type": "number",
+      "description": "Actual pH, two decimals. Unit: pH.",
+      "examples": [
+        6.91
+      ]
+    },
+    "m_pHSoll": {
+      "type": "number",
+      "description": "Target pH. Unit: pH.",
+      "examples": [
+        7.1
+      ]
+    },
+    "m_RedoxIst": {
+      "type": "integer",
+      "description": "Actual redox potential (ORP). Unit: mV.",
+      "examples": [
+        722
+      ]
+    },
+    "m_RedoxSoll": {
+      "type": "integer",
+      "description": "Target redox potential. The web app shows it only while Redoxregelung is true. Unit: mV.",
+      "examples": [
+        750
+      ]
+    },
+    "m_Redoxregelung": {
+      "type": "boolean",
+      "description": "Redox control is active.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorIst": {
+      "type": "number",
+      "description": "Actual free chlorine, two decimals. Unit: mg/l.",
+      "examples": [
+        0.04
+      ]
+    },
+    "m_ChlorSoll": {
+      "type": "number",
+      "description": "Target free chlorine. Unit: mg/l.",
+      "examples": [
+        0.5
+      ]
+    },
+    "m_FilteranlageBetrieb": {
+      "type": "boolean",
+      "description": "Filter pump is running.",
+      "examples": [
+        false
+      ]
+    },
+    "m_SbEin": {
+      "type": "boolean",
+      "description": "Pool operation on. Changes together with FilteranlageBetrieb.",
+      "examples": [
+        false
+      ]
+    },
+    "m_FilterBetriebsart": {
+      "type": "integer",
+      "description": "Filter operating mode. 2 = timer program (the only value observed). Temporary on/off is only allowed in mode 2.",
+      "examples": [
+        2
+      ]
+    },
+    "m_FilterLaufzeiten": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "Filter timer program: three windows of [start, end, weekday mask] plus one trailing value. See “Filter timer program”.",
+      "examples": [
+        [
+          43200,
+          57600,
+          254,
+          46800,
+          86400,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "m_FilterpumpeVoruebergehendSchalten": {
+      "type": "integer",
+      "description": "Temporary manual override of the filter pump. The controller resets it to 0 at the next program start. Values: 0 = none, follow the timer program, 1 = temporarily on, 2 = temporarily off. Writable (verified).",
+      "examples": [
+        0
+      ]
+    },
+    "m_Halblast": {
+      "type": "boolean",
+      "description": "Half-load operation (reduced pump speed).",
+      "examples": [
+        false
+      ]
+    },
+    "m_HeizungEin": {
+      "type": "boolean",
+      "description": "Heating is active.",
+      "examples": [
+        false
+      ]
+    },
+    "m_MvFrischwasser": {
+      "type": "boolean",
+      "description": "Fresh water solenoid valve is open: the pool is being refilled.",
+      "examples": [
+        false
+      ]
+    },
+    "m_MitWasserspeicher": {
+      "type": "boolean",
+      "description": "The installation has a surge tank. Enables gutter cleaning.",
+      "examples": [
+        false
+      ]
+    },
+    "m_RinneEin": {
+      "type": "boolean",
+      "description": "Gutter cleaning is running. Writable (unverified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_LichtVorhanden": {
+      "type": "boolean",
+      "description": "An underwater light is installed.",
+      "examples": [
+        true
+      ]
+    },
+    "m_LichtDimmbar": {
+      "type": "boolean",
+      "description": "The light is dimmable.",
+      "examples": [
+        true
+      ]
+    },
+    "m_DmxLichtsteuerungVorhanden": {
+      "type": "boolean",
+      "description": "DMX light control is installed (RGBW color scenes).",
+      "examples": [
+        true
+      ]
+    },
+    "m_Uws1SchwimmbeckenEin": {
+      "type": "boolean",
+      "description": "Underwater light 1 in the pool is on. Independent of the selected scene. Writable (verified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_Uws1SchwimmbeckenDimmer": {
+      "type": "integer",
+      "description": "Dimmer level, 0–100. With DMX it reads 100 for scene 0 and 0 for other scenes; the web app offers the dimmer only without DMX. Unit: %. Writable (unverified).",
+      "examples": [
+        100
+      ]
+    },
+    "m_LichtSzene": {
+      "type": "integer",
+      "description": "Active light scene, 0-based. 0 is the default scene.",
+      "examples": [
+        0
+      ]
+    },
+    "m_AppLichtSzene": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "Scene values [scene, operation, red, green, blue, white, speed, mode]. Also the command to select and edit scenes. See “Light scenes”. Writable (verified).",
+      "examples": [
+        [
+          0,
+          0,
+          0,
+          51,
+          255,
+          255,
+          0,
+          0
+        ]
+      ]
+    },
+    "m_AppLichtBtnFarben": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 38,
+      "maxItems": 38,
+      "description": "Display colors of the web app's scene buttons: two header values, then six values per scene. See “Light scenes”.",
+      "examples": [
+        [
+          255,
+          1,
+          235,
+          235,
+          255,
+          235,
+          0,
+          0,
+          228,
+          228,
+          255,
+          228,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          0,
+          0,
+          230,
+          230,
+          255,
+          230,
+          0,
+          0,
+          36,
+          255,
+          80,
+          0,
+          0,
+          0,
+          238,
+          223,
+          255,
+          223,
+          177,
+          1
+        ]
+      ]
+    },
+    "m_AbdeckungVorhanden": {
+      "type": "boolean",
+      "description": "A motorized cover is installed.",
+      "examples": [
+        true
+      ]
+    },
+    "m_WebAbdeckungSichtbar": {
+      "type": "boolean",
+      "description": "Cover control is enabled for the web app.",
+      "examples": [
+        true
+      ]
+    },
+    "m_AppAbdeckung": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "Last cover button pressed, and the cover command. Reports no movement and no position. See “Cover”. Writable (verified).",
+      "examples": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "m_Sammelstoerung": {
+      "type": "boolean",
+      "description": "Collective fault: at least one fault is active.",
+      "examples": [
+        false
+      ]
+    },
+    "m_AlarmLeckageErkannt": {
+      "type": "boolean",
+      "description": "Leak detected: the Aqua Stop valve was closed because the water meter registered flow while the fresh water valve was closed. Acknowledge by writing false/0. Writable (unverified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_AbschaltenWegenDurchflussmangel": {
+      "type": "boolean",
+      "description": "Filter pump switched off due to insufficient flow. Acknowledge by writing 0. Writable (unverified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_AlarmMaxFrischwasserNachspeisung": {
+      "type": "boolean",
+      "description": "Maximum fresh water refill amount exceeded. Acknowledge by writing 0. Writable (unverified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_ErrTestAquaStop1": {
+      "type": "boolean",
+      "description": "Aqua Stop self-test 1 failed. Acknowledge by writing 0. Writable (unverified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_ErrTestAquaStop2": {
+      "type": "boolean",
+      "description": "Aqua Stop self-test 2 failed. Acknowledge by writing 0. Writable (unverified).",
+      "examples": [
+        false
+      ]
+    },
+    "m_pHMinAlarmEin": {
+      "type": "boolean",
+      "description": "pH too low (corrosion hazard).",
+      "examples": [
+        false
+      ]
+    },
+    "m_pHMaxAlarmEin": {
+      "type": "boolean",
+      "description": "pH too high (poor disinfection).",
+      "examples": [
+        false
+      ]
+    },
+    "m_RedoxMinAlarmEin": {
+      "type": "boolean",
+      "description": "Redox too low.",
+      "examples": [
+        false
+      ]
+    },
+    "m_RedoxMaxAlarmEin": {
+      "type": "boolean",
+      "description": "Redox too high.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorMinAlarmEin": {
+      "type": "boolean",
+      "description": "Chlorine too low.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorMaxAlarmEin": {
+      "type": "boolean",
+      "description": "Chlorine too high.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DurchflussmangelMesswertgeber": {
+      "type": "boolean",
+      "description": "Insufficient flow at the measuring cell; control not possible.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DurchflussWaechter": {
+      "type": "boolean",
+      "description": "Circulation too low (flow switch); control is switched off.",
+      "examples": [
+        false
+      ]
+    },
+    "m_FilterPpeStoerung": {
+      "type": "boolean",
+      "description": "Filter pump fault.",
+      "examples": [
+        false
+      ]
+    },
+    "m_Trockenlaufschutz": {
+      "type": "boolean",
+      "description": "Dry-run protection triggered.",
+      "examples": [
+        false
+      ]
+    },
+    "m_SpuelstopExtern": {
+      "type": "boolean",
+      "description": "Filter backwash aborted (external stop).",
+      "examples": [
+        false
+      ]
+    },
+    "m_AbdeckungZeitueberschreitung": {
+      "type": "boolean",
+      "description": "Cover timeout; the filter pump is off.",
+      "examples": [
+        false
+      ]
+    },
+    "m_TemperaturSicherungChlozAlarm": {
+      "type": "boolean",
+      "description": "Water too cold for the salt electrolysis unit (BlueClear/Chlorozon); unit switched off.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageStoerung1": {
+      "type": "boolean",
+      "description": "Fault of salt electrolysis unit 1. Datapoints 1–4 exist for units 1–4.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageStoerung2": {
+      "type": "boolean",
+      "description": "Fault of salt electrolysis unit 2.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageStoerung3": {
+      "type": "boolean",
+      "description": "Fault of salt electrolysis unit 3.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageStoerung4": {
+      "type": "boolean",
+      "description": "Fault of salt electrolysis unit 4.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerChlorozonAnlage1": {
+      "type": "boolean",
+      "description": "Communication error with salt electrolysis unit 1.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerChlorozonAnlage2": {
+      "type": "boolean",
+      "description": "Communication error with salt electrolysis unit 2.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerChlorozonAnlage3": {
+      "type": "boolean",
+      "description": "Communication error with salt electrolysis unit 3.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerChlorozonAnlage4": {
+      "type": "boolean",
+      "description": "Communication error with salt electrolysis unit 4.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerAnalogmodul": {
+      "type": "boolean",
+      "description": "Communication error with the analog module.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerFiltersteuerung": {
+      "type": "boolean",
+      "description": "Communication error with the filter control.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerAquaStop": {
+      "type": "boolean",
+      "description": "Communication error with Aqua Stop.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerRolloansteuerung": {
+      "type": "boolean",
+      "description": "Communication error with the cover control. Do not operate the cover.",
+      "examples": [
+        false
+      ]
+    },
+    "m_KomFehlerCompactLichtModul": {
+      "type": "boolean",
+      "description": "Communication error with the light module.",
+      "examples": [
+        false
+      ]
+    },
+    "m_SammelWarnung": {
+      "type": "boolean",
+      "description": "Collective warning: at least one warning is active.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageSalzmangel1": {
+      "type": "boolean",
+      "description": "Salt electrolysis unit 1: refill salt. Datapoints 1–4 exist for units 1–4.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageSalzmangel2": {
+      "type": "boolean",
+      "description": "Salt electrolysis unit 2: refill salt.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageSalzmangel3": {
+      "type": "boolean",
+      "description": "Salt electrolysis unit 3: refill salt.",
+      "examples": [
+        false
+      ]
+    },
+    "m_ChlorozonAnlageSalzmangel4": {
+      "type": "boolean",
+      "description": "Salt electrolysis unit 4: refill salt.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelReservePhHeben": {
+      "type": "boolean",
+      "description": "pH increaser running low.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelReservePhSenken": {
+      "type": "boolean",
+      "description": "pH reducer running low.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelReserveChlor": {
+      "type": "boolean",
+      "description": "Chlorine running low.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelReserveFlockung": {
+      "type": "boolean",
+      "description": "Flocculant running low.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelLeerPhHeben": {
+      "type": "boolean",
+      "description": "pH increaser empty.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelLeerPhSenken": {
+      "type": "boolean",
+      "description": "pH reducer empty.",
+      "examples": [
+        false
+      ]
+    },
+    "m_DosiermittelLeerChlor": {
+      "type": "boolean",
+      "description": "Chlorine empty.",
+      "examples": [
+        false
+      ]
+    },
+    "m_Anlagenname": {
+      "type": "string",
+      "description": "Installation name, set on the controller.",
+      "examples": [
+        "Schwimmbad"
+      ]
+    },
+    "m_SysSprache": {
+      "type": "integer",
+      "description": "Display language of the controller. Values: 0 = de-DE, 1 = en-US, 2 = fr, 3 = it, 4 = es, 5 = ru, 6 = nl-NL, 7 = tr, 8 = nl-BE.",
+      "examples": [
+        0
+      ]
+    }
+  },
+  "propertyNames": {
+    "pattern": "^m_"
+  },
+  "additionalProperties": true
+}

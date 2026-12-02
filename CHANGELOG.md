@@ -1,0 +1,22 @@
+# Changelog
+
+Changes to the documented API knowledge, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Protocol, datapoints, commands, behavior, client guide, safety and open questions, based on the reference written
+  for the [Lido](https://github.com/jochenschoellig/lido-app) app.
+- Machine-readable spec: AsyncAPI 3.0, JSON Schema of state messages, datapoint catalog.
+- Recorded and reconstructed message sequences as JSON Lines.
+- Dependency-free Python client with discovery, and a write example.
+- Simulator of the controller for tests without a pool.
+- `llms.txt` and `AGENTS.md` for AI assistants and coding agents.
+
+### Verified on a real controller
+
+- Writes: target temperature, light on/off, light scenes (select, get, preview, save, cancel), filter pump
+  temporarily on/off, cover open/close. Pressing the same cover direction again stops it; the web app's stop frame
+  does not.
+- Light scene speed: 0 is slow, 255 is fast.

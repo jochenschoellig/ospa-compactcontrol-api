@@ -1,0 +1,265 @@
+asyncapi: 3.0.0
+info:
+  title: Ospa-CompactControl Web S local WebSocket API (unofficial)
+  version: 0.1.0
+  description: |
+    The local network interface of the Ospa-CompactControl® Web S pool controller, reverse engineered from its
+    built-in web app (2.0.0, build target CCS) and from observing one installation. Unofficial; not affiliated with
+    Ospa Schwimmbadtechnik.
+
+    Session: the controller sends a challenge, the client answers with SHA1(accessKey + password) as lowercase hex,
+    the controller answers with the login result and then pushes the full state (two messages), then only changed
+    datapoints. The client sends a heartbeat every 10 s. Writes use the same format as state messages; the
+    controller confirms a write by pushing the new value to all clients. There are no error messages.
+
+    Commands switch real equipment, including a motorized pool cover that can be life-threatening.
+    Read docs/safety.md before sending any command.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  externalDocs:
+    description: Human-readable documentation
+    url: https://github.com/jochenschoellig/ospa-compactcontrol-api
+servers:
+  controller:
+    host: '{controllerIp}:56525'
+    protocol: ws
+    description: The controller on the local network. Unencrypted. No discovery protocol; see docs/protocol.md.
+    variables:
+      controllerIp:
+        description: IPv4 address of the controller on the local network.
+        examples:
+          - 192.0.2.10
+channels:
+  user:
+    address: /user
+    title: Controller connection
+    description: The only channel. One JSON object per text frame.
+    messages:
+      accessKey:
+        $ref: '#/components/messages/accessKey'
+      accessKeyBack:
+        $ref: '#/components/messages/accessKeyBack'
+      accessAllowed:
+        $ref: '#/components/messages/accessAllowed'
+      state:
+        $ref: '#/components/messages/state'
+      heartbeat:
+        $ref: '#/components/messages/heartbeat'
+      command:
+        $ref: '#/components/messages/command'
+operations:
+  receiveChallenge:
+    action: receive
+    channel:
+      $ref: '#/channels/user'
+    summary: The controller sends a login challenge right after the WebSocket opens.
+    messages:
+      - $ref: '#/channels/user/messages/accessKey'
+  sendChallengeAnswer:
+    action: send
+    channel:
+      $ref: '#/channels/user'
+    summary: Answer the challenge with SHA1(accessKey + password). Use an empty password if none is set.
+    messages:
+      - $ref: '#/channels/user/messages/accessKeyBack'
+  receiveLoginResult:
+    action: receive
+    channel:
+      $ref: '#/channels/user'
+    summary: The login result. On false, stop and ask for the password; do not retry automatically.
+    messages:
+      - $ref: '#/channels/user/messages/accessAllowed'
+  receiveState:
+    action: receive
+    channel:
+      $ref: '#/channels/user'
+    summary: >-
+      Datapoints. After any client's login the full state (all 77 datapoints, two messages) to every client, then
+      only changed datapoints. Merge every message into one dictionary.
+    messages:
+      - $ref: '#/channels/user/messages/state'
+  sendHeartbeat:
+    action: send
+    channel:
+      $ref: '#/channels/user'
+    summary: Every 10 seconds. The controller does not answer.
+    messages:
+      - $ref: '#/channels/user/messages/heartbeat'
+  sendCommand:
+    action: send
+    channel:
+      $ref: '#/channels/user'
+    summary: >-
+      Write one datapoint. Confirmed when the controller pushes the new value (usually within 0.3 s); no answer
+      otherwise. Only the documented commands in docs/commands.md. Switches real equipment.
+    messages:
+      - $ref: '#/channels/user/messages/command'
+components:
+  messages:
+    accessKey:
+      name: accessKey
+      title: Login challenge
+      payload:
+        type: object
+        required: [accessKey]
+        additionalProperties: false
+        properties:
+          accessKey:
+            type: string
+            pattern: '^[0-9]+$'
+            description: Digits as a string. Not random; rises by about one per second.
+      examples:
+        - payload:
+            accessKey: '848873933'
+    accessKeyBack:
+      name: accessKeyBack
+      title: Login answer
+      payload:
+        type: object
+        required: [accessKeyBack]
+        additionalProperties: false
+        properties:
+          accessKeyBack:
+            type: string
+            pattern: '^[0-9a-f]{40}$'
+            description: lowercase_hex(SHA1(accessKey + password)), both as UTF-8 strings without a separator.
+      examples:
+        - name: emptyPassword
+          payload:
+            accessKeyBack: c4b96d3875475a4d957d1e25e5fb870ed3f6d739
+        - name: passwordSecret
+          payload:
+            accessKeyBack: de59e196f6c9511eeaa186aede1b0108688d5bcd
+    accessAllowed:
+      name: accessAllowed
+      title: Login result
+      payload:
+        type: object
+        required: [accessAllowed]
+        additionalProperties: false
+        properties:
+          accessAllowed:
+            type: boolean
+      examples:
+        - payload:
+            accessAllowed: true
+    state:
+      name: state
+      title: State message
+      summary: Full state or changed datapoints, keys prefixed with m_.
+      payload:
+        $ref: './state.schema.json'
+      examples:
+        - name: delta
+          payload:
+            m_TempIst_1_2: 20.3
+        - name: pumpStarted
+          payload:
+            m_SbEin: true
+            m_FilteranlageBetrieb: true
+    heartbeat:
+      name: heartbeat
+      title: Heartbeat
+      payload:
+        type: object
+        required: [code, msg]
+        additionalProperties: false
+        properties:
+          code:
+            type: integer
+            const: 200
+          msg:
+            type: string
+            const: heartbeat
+      examples:
+        - payload:
+            code: 200
+            msg: heartbeat
+    command:
+      name: command
+      title: Command
+      summary: One datapoint with its new value. See docs/commands.md for which are verified.
+      payload:
+        type: object
+        minProperties: 1
+        maxProperties: 1
+        description: Exactly one of the documented commands.
+        oneOf:
+          - title: Set target temperature (verified)
+            required: [m_TempSoll_1]
+            properties:
+              m_TempSoll_1:
+                type: number
+                minimum: 3
+                maximum: 38
+                description: Step 0.2 °C. Round to one decimal before sending.
+          - title: Light on/off (verified)
+            required: [m_Uws1SchwimmbeckenEin]
+            properties:
+              m_Uws1SchwimmbeckenEin:
+                type: boolean
+          - title: Dim light, only without DMX (unverified)
+            required: [m_Uws1SchwimmbeckenDimmer]
+            properties:
+              m_Uws1SchwimmbeckenDimmer:
+                type: integer
+                minimum: 0
+                maximum: 100
+          - title: Light scene get/select/preview/save/cancel (verified)
+            description: '[scene, operation (0 get, 1 select, 2 preview, 3 save, 4 cancel), red, green, blue, white, speed, mode]. Zeros after the operation for get, select and cancel.'
+            required: [m_AppLichtSzene]
+            properties:
+              m_AppLichtSzene:
+                type: array
+                minItems: 8
+                maxItems: 8
+                items:
+                  type: integer
+                  minimum: 0
+                  maximum: 255
+          - title: Filter pump override (1 and 2 verified, 0 unverified)
+            description: 0 back to the timer program, 1 temporarily on, 2 temporarily off. Only while FilterBetriebsart is 2.
+            required: [m_FilterpumpeVoruebergehendSchalten]
+            properties:
+              m_FilterpumpeVoruebergehendSchalten:
+                type: integer
+                enum: [0, 1, 2]
+          - title: Cover open or close (verified). DANGER TO LIFE.
+            description: >-
+              Send these frames verbatim, only on the direct action of a person who sees the pool. Sending the same
+              direction again while the cover moves stops it. The stop frame [1,1,0,0,0,0,0] does NOT stop the cover.
+            required: [m_AppAbdeckung]
+            properties:
+              m_AppAbdeckung:
+                enum:
+                  - [1, 2, 1, 0, 0, 0, 15684]
+                  - [1, 2, 0, 0, 1, 0, 23547861]
+          - title: Start gutter cleaning (unverified)
+            required: [m_RinneEin]
+            properties:
+              m_RinneEin:
+                const: 1
+          - title: Acknowledge an alarm (unverified)
+            properties:
+              m_AlarmLeckageErkannt:
+                const: 0
+              m_ErrTestAquaStop1:
+                const: 0
+              m_ErrTestAquaStop2:
+                const: 0
+              m_AlarmMaxFrischwasserNachspeisung:
+                const: 0
+              m_AbschaltenWegenDurchflussmangel:
+                const: 0
+            additionalProperties: false
+      examples:
+        - name: targetTemperature
+          payload:
+            m_TempSoll_1: 28.2
+        - name: lightOn
+          payload:
+            m_Uws1SchwimmbeckenEin: true
+        - name: selectScene4
+          payload:
+            m_AppLichtSzene: [4, 1, 0, 0, 0, 0, 0, 0]

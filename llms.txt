@@ -1,0 +1,41 @@
+# Ospa-CompactControl Web S – Local API
+
+> Unofficial documentation of the local WebSocket API of the Ospa-CompactControl® Web S pool controller.
+> Endpoint ws://<controller-ip>:56525/user, unencrypted. One flat JSON object per text frame. Login: the controller
+> sends {"accessKey":"<digits>"}, the client answers {"accessKeyBack": lowercase_hex(sha1(accessKey + password))}
+> (password often empty), the controller answers {"accessAllowed":true}, then sends the full state (77 datapoints,
+> keys prefixed with "m_", two messages) and afterwards only changes. Heartbeat every 10 s:
+> {"code":200,"msg":"heartbeat"}. Write by sending {"m_<datapoint>": value}; the controller confirms by pushing the
+> value back, there are no error messages. Commands switch real equipment; cover commands can be life-threatening
+> and must never be sent without a human who sees the pool confirming each one.
+
+Datapoint names are German (TempIst_1_2 = actual water temperature, TempSoll_1 = target temperature,
+WasserwerteGueltig = water values valid, Uws1SchwimmbeckenEin = light on, AppAbdeckung = cover).
+Water values are only meaningful while WasserwerteGueltig is true (filter pump running).
+
+## Docs
+
+- [Protocol](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/protocol.md): transport, discovery, login with test vectors, heartbeat, message format, several clients
+- [Datapoints](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/datapoints.md): all 77 datapoints with types, units and meanings; filter timer program, light scenes, cover
+- [Commands](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/commands.md): every known write, verification status, confirmations
+- [Behavior](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/behavior.md): timing and message sequences
+- [Building a client](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/client-guide.md): checklist, state model, reliable writes, deriving filter pump and cover state
+- [Safety](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/safety.md): rules for writes, the cover, AI agents, network security
+
+## Specs
+
+- [AsyncAPI 3.0](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/asyncapi.yaml): messages, operations and the allowed commands
+- [State JSON Schema](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/state.schema.json): every datapoint of a state message
+- [Datapoint catalog](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/datapoints.json): name, group, type, unit, writability, example
+
+## Examples
+
+- [Python client](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/examples/python/ospa.py): standard library only; WebSocket, login, heartbeat, state, discovery, confirmed writes
+- [Write example](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/examples/python/set_target_temperature.py): set the target temperature and wait for the confirmation
+- [Recorded login and full state](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/examples/messages/login.jsonl): JSON Lines
+
+## Optional
+
+- [Simulator](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/simulator/ospa_simulator.py): a simulated controller on 127.0.0.1 for tests
+- [Open questions](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/docs/open-questions.md)
+- [Instructions for coding agents](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/AGENTS.md)
