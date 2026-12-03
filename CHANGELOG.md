@@ -4,6 +4,8 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
 ### Added
 
 - The controller accepts at most four connections at the same time; a fifth TCP connection times out.
@@ -35,5 +37,6 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
   does not.
 - Light scene speed: 0 is slow, 255 is fast.
 
-[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/releases/tag/v0.1.0

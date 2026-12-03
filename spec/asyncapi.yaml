@@ -1,7 +1,7 @@
 asyncapi: 3.0.0
 info:
   title: Ospa-CompactControl Web S local WebSocket API (unofficial)
-  version: 0.1.0
+  version: 0.2.0
   description: |
     The local network interface of the Ospa-CompactControl® Web S pool controller, reverse engineered from its
     built-in web app (2.0.0, build target CCS) and from observing one installation. Unofficial; not affiliated with
