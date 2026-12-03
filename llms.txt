@@ -1,6 +1,6 @@
 # Ospa-CompactControl Web S – Local API
 
-> Unofficial documentation of the local WebSocket API of the Ospa-CompactControl® Web S pool controller.
+> Unofficial documentation of the local WebSocket API of the Ospa-CompactControl Web S pool controller.
 > Endpoint ws://<controller-ip>:56525/user, unencrypted. One flat JSON object per text frame. Login: the controller
 > sends {"accessKey":"<digits>"}, the client answers {"accessKeyBack": lowercase_hex(sha1(accessKey + password))}
 > (password often empty), the controller answers {"accessAllowed":true}, then sends the full state (77 datapoints,

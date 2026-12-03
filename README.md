@@ -1,6 +1,6 @@
-# Ospa-CompactControl® Web S – Local API
+# Ospa-CompactControl Web S – Local API
 
-**Unofficial documentation of the local WebSocket API of the Ospa-CompactControl® Web S pool controller**, for
+**Unofficial documentation of the local WebSocket API of the Ospa-CompactControl Web S pool controller**, for
 everyone who wants to build their own app, Home Assistant integration or script for it.
 
 Water values, messages, target temperature, filter pump, light scenes and cover: everything the controller's own

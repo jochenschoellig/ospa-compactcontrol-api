@@ -233,5 +233,5 @@ The web app shows an information icon for these. `SammelWarnung` is true while a
 
 The web app is built for three controller models (`CCS`, `CPR`, `BC`). Its default state also names datapoints such
 as `TempSoll_2` (second target temperature) and `RaumTempIst` (room temperature), and the other models have
-attractions, counter-current systems, climate control and pool robots. The CompactControl Web S (`CCS`) sends
+attractions, counter-current systems, climate control and pool robots. The Ospa-CompactControl Web S (`CCS`) sends
 exactly the 77 datapoints above. Ignore unknown keys rather than failing: other firmware versions may add some.

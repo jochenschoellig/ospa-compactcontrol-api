@@ -1,6 +1,6 @@
 # Protocol
 
-How to connect to an Ospa-CompactControl® Web S, log in, stay connected and read its messages.
+How to connect to an Ospa-CompactControl Web S, log in, stay connected and read its messages.
 For what the datapoints mean see [datapoints.md](datapoints.md), for writing see [commands.md](commands.md).
 
 ## Overview
