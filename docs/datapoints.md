@@ -81,7 +81,7 @@ With the program and `FilterpumpeVoruebergehendSchalten` a client can show “ru
 | Datapoint | Key | Type | Unit | Write | Meaning |
 |---|---|---|---|---|---|
 | `LichtVorhanden` | `has_light` | boolean |  |  | An underwater light is installed. |
-| `LichtDimmbar` | `light_dimmable` | boolean |  |  | The light is dimmable. |
+| `LichtDimmbar` | `has_dimmable_light` | boolean |  |  | The light is dimmable. |
 | `DmxLichtsteuerungVorhanden` | `has_dmx_light` | boolean |  |  | DMX light control is installed (RGBW color scenes). |
 | `Uws1SchwimmbeckenEin` | `light` | boolean |  | ✅ verified | Underwater light 1 in the pool is on. Independent of the selected scene. |
 | `Uws1SchwimmbeckenDimmer` | `light_dimmer` | integer | % | ⚠️ unverified | Dimmer level, 0–100. With DMX it reads 100 for scene 0 and 0 for other scenes; the web app offers the dimmer only without DMX. |
@@ -131,7 +131,7 @@ button `234, 255, 223, 223`. To know a scene's real values, *get* it (see [comma
 |---|---|---|---|---|---|
 | `AbdeckungVorhanden` | `has_cover` | boolean |  |  | A motorized cover is installed. |
 | `WebAbdeckungSichtbar` | `cover_control_enabled` | boolean |  |  | Cover control is enabled for the web app. |
-| `AppAbdeckung` | `cover` | integer[] (7) |  | ✅ verified | Last cover button pressed, and the cover command. Reports no movement and no position. See “Cover”. |
+| `AppAbdeckung` | `cover_last_button` | integer[] (7) |  | ✅ verified | Last cover button pressed, and the cover command. Reports no movement and no position. See “Cover”. |
 <!-- /generated -->
 
 **`AppAbdeckung`** in state messages:
@@ -165,7 +165,7 @@ The web app shows a red alert for these. `true` = active. `Sammelstoerung` is tr
 <!-- generated:fault -->
 | Datapoint | Key | Type | Unit | Write | Meaning |
 |---|---|---|---|---|---|
-| `Sammelstoerung` | `fault` | boolean |  |  | Collective fault: at least one fault is active. |
+| `Sammelstoerung` | `any_fault` | boolean |  |  | Collective fault: at least one fault is active. |
 | `AlarmLeckageErkannt` | `leak_detected` | boolean |  | ⚠️ unverified | Leak detected: the Aqua Stop valve was closed because the water meter registered flow while the fresh water valve was closed. Acknowledge by writing false/0. |
 | `AbschaltenWegenDurchflussmangel` | `low_flow_shutdown` | boolean |  | ⚠️ unverified | Filter pump switched off due to insufficient flow. Acknowledge by writing 0. |
 | `AlarmMaxFrischwasserNachspeisung` | `fresh_water_limit_exceeded` | boolean |  | ⚠️ unverified | Maximum fresh water refill amount exceeded. Acknowledge by writing 0. |
@@ -206,7 +206,7 @@ The web app shows an information icon for these. `SammelWarnung` is true while a
 <!-- generated:warning -->
 | Datapoint | Key | Type | Unit | Write | Meaning |
 |---|---|---|---|---|---|
-| `SammelWarnung` | `warning` | boolean |  |  | Collective warning: at least one warning is active. |
+| `SammelWarnung` | `any_warning` | boolean |  |  | Collective warning: at least one warning is active. |
 | `ChlorozonAnlageSalzmangel1` | `electrolysis_1_low_salt` | boolean |  |  | Salt electrolysis unit 1: refill salt. Datapoints 1–4 exist for units 1–4. |
 | `ChlorozonAnlageSalzmangel2` | `electrolysis_2_low_salt` | boolean |  |  | Salt electrolysis unit 2: refill salt. |
 | `ChlorozonAnlageSalzmangel3` | `electrolysis_3_low_salt` | boolean |  |  | Salt electrolysis unit 3: refill salt. |

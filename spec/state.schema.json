@@ -192,7 +192,7 @@
     "m_LichtDimmbar": {
       "type": "boolean",
       "description": "The light is dimmable.",
-      "x-key": "light_dimmable",
+      "x-key": "has_dimmable_light",
       "examples": [
         true
       ]
@@ -327,7 +327,7 @@
       "minItems": 7,
       "maxItems": 7,
       "description": "Last cover button pressed, and the cover command. Reports no movement and no position. See “Cover”. Writable (verified).",
-      "x-key": "cover",
+      "x-key": "cover_last_button",
       "examples": [
         [
           1,
@@ -343,7 +343,7 @@
     "m_Sammelstoerung": {
       "type": "boolean",
       "description": "Collective fault: at least one fault is active.",
-      "x-key": "fault",
+      "x-key": "any_fault",
       "examples": [
         false
       ]
@@ -599,7 +599,7 @@
     "m_SammelWarnung": {
       "type": "boolean",
       "description": "Collective warning: at least one warning is active.",
-      "x-key": "warning",
+      "x-key": "any_warning",
       "examples": [
         false
       ]

@@ -218,7 +218,7 @@
     },
     {
       "name": "LichtDimmbar",
-      "key": "light_dimmable",
+      "key": "has_dimmable_light",
       "group": "light",
       "type": "boolean",
       "description": "The light is dimmable.",
@@ -296,7 +296,7 @@
     },
     {
       "name": "AppAbdeckung",
-      "key": "cover",
+      "key": "cover_last_button",
       "group": "cover",
       "type": "integer[]",
       "length": 7,
@@ -306,7 +306,7 @@
     },
     {
       "name": "Sammelstoerung",
-      "key": "fault",
+      "key": "any_fault",
       "group": "fault",
       "type": "boolean",
       "description": "Collective fault: at least one fault is active.",
@@ -567,7 +567,7 @@
     },
     {
       "name": "SammelWarnung",
-      "key": "warning",
+      "key": "any_warning",
       "group": "warning",
       "type": "boolean",
       "description": "Collective warning: at least one warning is active.",
