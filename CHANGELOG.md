@@ -4,6 +4,13 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Every datapoint has a stable English key in snake_case (`water_temperature`, `target_temperature`, `light`, …)
+  for integrations: in `spec/datapoints.json`, as a column in the datapoint tables and as `x-key` in
+  `spec/state.schema.json`.
+- Python client: `state` and `watch` print English keys with `--keys`.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added

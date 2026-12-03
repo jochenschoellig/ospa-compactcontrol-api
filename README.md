@@ -27,7 +27,7 @@ machine-readable spec, recorded messages, a dependency-free Python client and a 
 | Reading | Then the full state arrives (77 datapoints in two messages), later only changes: `{"m_TempIst_1_2":20.3}`. Strip `m_`, merge into one dictionary. |
 | Keep-alive | Send `{"code":200,"msg":"heartbeat"}` every 10 s. No answer, but without it the controller closes the connection after about 5 minutes. |
 | Writing | Send a datapoint with its new value: `{"m_TempSoll_1":28.2}`. The controller confirms by pushing the value back to all clients. No error messages. |
-| Datapoints | German names from the firmware: `TempIst_1_2` actual temperature, `WasserwerteGueltig` water values valid, `Uws1SchwimmbeckenEin` light on, … |
+| Datapoints | German names from the firmware: `TempIst_1_2` actual temperature, `WasserwerteGueltig` water values valid, `Uws1SchwimmbeckenEin` light on, … Each has a stable English key for your code: `water_temperature`, `water_values_valid`, `light`. |
 
 ```
 Client                                      Controller
@@ -51,7 +51,7 @@ git clone https://github.com/jochenschoellig/ospa-compactcontrol-api.git
 cd ospa-compactcontrol-api
 
 python3 examples/python/ospa.py discover            # find the controller on your network
-python3 examples/python/ospa.py state 192.0.2.10    # print all datapoints as JSON
+python3 examples/python/ospa.py state 192.0.2.10    # print all datapoints as JSON (--keys: English keys)
 python3 examples/python/ospa.py watch 192.0.2.10    # print changes live
 ```
 
@@ -80,7 +80,7 @@ python3 examples/python/set_target_temperature.py 127.0.0.1 28.2
 |---|---|
 | [`spec/asyncapi.yaml`](spec/asyncapi.yaml) | The protocol as [AsyncAPI 3.0](https://www.asyncapi.com): messages, operations, commands |
 | [`spec/state.schema.json`](spec/state.schema.json) | JSON Schema of a state message, every datapoint with type and meaning |
-| [`spec/datapoints.json`](spec/datapoints.json) | The datapoint catalog: name, group, type, unit, writability, example |
+| [`spec/datapoints.json`](spec/datapoints.json) | The datapoint catalog: German name, English key, group, type, unit, writability, example |
 | [`examples/messages/`](examples/messages/) | Recorded and reconstructed message sequences as JSON Lines, ready as test fixtures |
 | [`llms.txt`](llms.txt) | Index for AI assistants and coding agents |
 

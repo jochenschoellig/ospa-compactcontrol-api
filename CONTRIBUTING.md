@@ -26,7 +26,8 @@ cover. See [docs/safety.md](docs/safety.md).
 ## Changing the documentation
 
 - Datapoints live in [`spec/datapoints.json`](spec/datapoints.json). Edit it and run `python3 tools/generate.py`;
-  the tables in `docs/datapoints.md` and `spec/state.schema.json` are generated.
+  the tables in `docs/datapoints.md` and `spec/state.schema.json` are generated. A new datapoint needs an English
+  `key` in snake_case; existing keys never change.
 - Keep each fact in one place and link to it (see [AGENTS.md](AGENTS.md)).
 - Add a line to [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
 - Python examples and tools use the standard library only and run on Python 3.9+.

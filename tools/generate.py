@@ -24,6 +24,7 @@ JSON_TYPES = {
     "string": {"type": "string"},
 }
 WRITE_LABELS = {"verified": "✅ verified", "unverified": "⚠️ unverified"}
+KEY = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
 BLOCK = re.compile(r"(<!-- generated:(\w+) -->\n).*?(<!-- /generated -->)", re.S)
 
 
@@ -32,10 +33,12 @@ def load():
     groups = {g["id"] for g in catalog["groups"]}
     seen = set()
     for dp in catalog["datapoints"]:
-        name = dp["name"]
-        if name in seen:
-            sys.exit(f"duplicate datapoint {name}")
-        seen.add(name)
+        name, key = dp["name"], dp.get("key", "")
+        if name in seen or key in seen:
+            sys.exit(f"duplicate datapoint {name} or key {key}")
+        seen.update((name, key))
+        if not KEY.match(key):
+            sys.exit(f"{name}: key {key!r} is not snake_case")
         if dp["group"] not in groups:
             sys.exit(f"{name}: unknown group {dp['group']}")
         error = value_error(dp, dp["example"])
@@ -77,6 +80,7 @@ def property_schema(dp):
     if dp.get("write"):
         description += f" Writable ({dp['write']})."
     schema["description"] = description
+    schema["x-key"] = dp["key"]
     schema["examples"] = [dp["example"]]
     return schema
 
@@ -89,7 +93,8 @@ def build_schema(catalog):
         "description": (
             "A state message from the controller: a flat object of datapoints, each key prefixed with 'm_'. "
             "The full state after a login has all datapoints (split over two messages), later messages only the "
-            "changed ones. Generated from spec/datapoints.json; do not edit."
+            "changed ones. Each property carries the datapoint's stable English key in 'x-key'. "
+            "Generated from spec/datapoints.json; do not edit."
         ),
         "type": "object",
         "properties": {"m_" + dp["name"]: property_schema(dp) for dp in catalog["datapoints"]},
@@ -99,7 +104,7 @@ def build_schema(catalog):
 
 
 def table(catalog, group):
-    rows = ["| Datapoint | Type | Unit | Write | Meaning |", "|---|---|---|---|---|"]
+    rows = ["| Datapoint | Key | Type | Unit | Write | Meaning |", "|---|---|---|---|---|---|"]
     for dp in catalog["datapoints"]:
         if dp["group"] != group:
             continue
@@ -109,7 +114,7 @@ def table(catalog, group):
             meaning += " " + ", ".join(f"`{k}` {v}" for k, v in dp["enum"].items()) + "."
         if dp.get("inferred"):
             meaning += " *(inferred)*"
-        rows.append(f"| `{dp['name']}` | {kind} | {dp.get('unit', '')} | {WRITE_LABELS.get(dp.get('write'), '')} "
+        rows.append(f"| `{dp['name']}` | `{dp['key']}` | {kind} | {dp.get('unit', '')} | {WRITE_LABELS.get(dp.get('write'), '')} "
                     f"| {meaning} |")
     return "\n".join(rows) + "\n"
 

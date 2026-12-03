@@ -11,7 +11,9 @@
 > and must never be sent without a human who sees the pool confirming each one.
 
 Datapoint names are German (TempIst_1_2 = actual water temperature, TempSoll_1 = target temperature,
-WasserwerteGueltig = water values valid, Uws1SchwimmbeckenEin = light on, AppAbdeckung = cover).
+WasserwerteGueltig = water values valid, Uws1SchwimmbeckenEin = light on, AppAbdeckung = cover). The datapoint
+catalog gives every datapoint a stable English snake_case key (water_temperature, target_temperature, light, …) to
+use in code; on the wire only the German names exist.
 Water values are only meaningful while WasserwerteGueltig is true (filter pump running).
 
 ## Docs
@@ -27,7 +29,7 @@ Water values are only meaningful while WasserwerteGueltig is true (filter pump r
 
 - [AsyncAPI 3.0](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/asyncapi.yaml): messages, operations and the allowed commands
 - [State JSON Schema](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/state.schema.json): every datapoint of a state message
-- [Datapoint catalog](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/datapoints.json): name, group, type, unit, writability, example
+- [Datapoint catalog](https://raw.githubusercontent.com/jochenschoellig/ospa-compactcontrol-api/main/spec/datapoints.json): German name, English key, group, type, unit, writability, example
 
 ## Examples
 

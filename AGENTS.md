@@ -28,6 +28,9 @@ Instructions for AI coding agents. Two cases: you are **using** this API to buil
   `docs/open-questions.md`. Link instead of repeating.
 - **Datapoint tables and `spec/state.schema.json` are generated** from `spec/datapoints.json`. Edit the JSON, then
   run `python3 tools/generate.py`. CI runs `python3 tools/generate.py --check`.
+- **Every datapoint has an English `key`** (snake_case, unique). Integrations use it as an identifier, so a
+  published key never changes; renaming one is a MAJOR change. Give a new datapoint a key that says what it means,
+  not a translation of the German parts.
 - When a datapoint, command or behavior changes, update `spec/asyncapi.yaml` too, and add a line to
   `CHANGELOG.md` under `[Unreleased]`.
 - Mark how certain a statement is: verified on a real controller, observed, *(inferred)*, or from the web app code

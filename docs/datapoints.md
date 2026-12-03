@@ -3,6 +3,8 @@
 All 77 datapoints the controller sends, grouped by topic. In messages every name carries the prefix `m_`
 (`TempIst_1_2` arrives as `m_TempIst_1_2`).
 
+- **Key**: a stable English name in snake_case for integrations, e.g. entity ids in Home Assistant or variable
+  names. Not part of the protocol: on the wire only the German name exists. Keys do not change once published.
 - **Write**: ✅ verified = written on a real controller and confirmed. ⚠️ unverified = the web app writes it, but
   it was never tested. Empty = read-only as far as known. Details and message formats in [commands.md](commands.md).
 - *(inferred)* = the meaning comes from the name, the web app code or observation, not from a documented source.
@@ -20,35 +22,35 @@ there while the pool was at 6 °C). The controller still sends changes of them. 
 (see [behavior.md](behavior.md#pump-start)).
 
 <!-- generated:water -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `WasserwerteGueltig` | boolean |  |  | Water values are valid. The probes only measure while the filter pump runs; show the four values only while this is true. |
-| `TempIst_1_2` | number | °C |  | Actual water temperature, one decimal. |
-| `TempSoll_1` | number | °C | ✅ verified | Target water temperature. Range 3–38 °C, step 0.2 °C. |
-| `pHIst` | number | pH |  | Actual pH, two decimals. |
-| `pHSoll` | number | pH |  | Target pH. |
-| `RedoxIst` | integer | mV |  | Actual redox potential (ORP). |
-| `RedoxSoll` | integer | mV |  | Target redox potential. The web app shows it only while Redoxregelung is true. |
-| `Redoxregelung` | boolean |  |  | Redox control is active. |
-| `ChlorIst` | number | mg/l |  | Actual free chlorine, two decimals. |
-| `ChlorSoll` | number | mg/l |  | Target free chlorine. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `WasserwerteGueltig` | `water_values_valid` | boolean |  |  | Water values are valid. The probes only measure while the filter pump runs; show the four values only while this is true. |
+| `TempIst_1_2` | `water_temperature` | number | °C |  | Actual water temperature, one decimal. |
+| `TempSoll_1` | `target_temperature` | number | °C | ✅ verified | Target water temperature. Range 3–38 °C, step 0.2 °C. |
+| `pHIst` | `ph` | number | pH |  | Actual pH, two decimals. |
+| `pHSoll` | `target_ph` | number | pH |  | Target pH. |
+| `RedoxIst` | `redox` | integer | mV |  | Actual redox potential (ORP). |
+| `RedoxSoll` | `target_redox` | integer | mV |  | Target redox potential. The web app shows it only while Redoxregelung is true. |
+| `Redoxregelung` | `redox_control` | boolean |  |  | Redox control is active. |
+| `ChlorIst` | `chlorine` | number | mg/l |  | Actual free chlorine, two decimals. |
+| `ChlorSoll` | `target_chlorine` | number | mg/l |  | Target free chlorine. |
 <!-- /generated -->
 
 ## Filter pump, heating, fresh water
 
 <!-- generated:filter -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `FilteranlageBetrieb` | boolean |  |  | Filter pump is running. |
-| `SbEin` | boolean |  |  | Pool operation on. Changes together with FilteranlageBetrieb. *(inferred)* |
-| `FilterBetriebsart` | integer |  |  | Filter operating mode. 2 = timer program (the only value observed). Temporary on/off is only allowed in mode 2. |
-| `FilterLaufzeiten` | integer[] (10) |  |  | Filter timer program: three windows of [start, end, weekday mask] plus one trailing value. See “Filter timer program”. |
-| `FilterpumpeVoruebergehendSchalten` | integer |  | ✅ verified | Temporary manual override of the filter pump. The controller resets it to 0 at the next program start. `0` none, follow the timer program, `1` temporarily on, `2` temporarily off. |
-| `Halblast` | boolean |  |  | Half-load operation (reduced pump speed). *(inferred)* |
-| `HeizungEin` | boolean |  |  | Heating is active. |
-| `MvFrischwasser` | boolean |  |  | Fresh water solenoid valve is open: the pool is being refilled. |
-| `MitWasserspeicher` | boolean |  |  | The installation has a surge tank. Enables gutter cleaning. |
-| `RinneEin` | boolean |  | ⚠️ unverified | Gutter cleaning is running. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `FilteranlageBetrieb` | `filter_pump_running` | boolean |  |  | Filter pump is running. |
+| `SbEin` | `pool_operation` | boolean |  |  | Pool operation on. Changes together with FilteranlageBetrieb. *(inferred)* |
+| `FilterBetriebsart` | `filter_mode` | integer |  |  | Filter operating mode. 2 = timer program (the only value observed). Temporary on/off is only allowed in mode 2. |
+| `FilterLaufzeiten` | `filter_schedule` | integer[] (10) |  |  | Filter timer program: three windows of [start, end, weekday mask] plus one trailing value. See “Filter timer program”. |
+| `FilterpumpeVoruebergehendSchalten` | `filter_pump_override` | integer |  | ✅ verified | Temporary manual override of the filter pump. The controller resets it to 0 at the next program start. `0` none, follow the timer program, `1` temporarily on, `2` temporarily off. |
+| `Halblast` | `half_load` | boolean |  |  | Half-load operation (reduced pump speed). *(inferred)* |
+| `HeizungEin` | `heating` | boolean |  |  | Heating is active. |
+| `MvFrischwasser` | `fresh_water_valve` | boolean |  |  | Fresh water solenoid valve is open: the pool is being refilled. |
+| `MitWasserspeicher` | `has_surge_tank` | boolean |  |  | The installation has a surge tank. Enables gutter cleaning. |
+| `RinneEin` | `gutter_cleaning` | boolean |  | ⚠️ unverified | Gutter cleaning is running. |
 <!-- /generated -->
 
 ### Filter timer program
@@ -76,16 +78,16 @@ With the program and `FilterpumpeVoruebergehendSchalten` a client can show “ru
 ## Light
 
 <!-- generated:light -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `LichtVorhanden` | boolean |  |  | An underwater light is installed. |
-| `LichtDimmbar` | boolean |  |  | The light is dimmable. |
-| `DmxLichtsteuerungVorhanden` | boolean |  |  | DMX light control is installed (RGBW color scenes). |
-| `Uws1SchwimmbeckenEin` | boolean |  | ✅ verified | Underwater light 1 in the pool is on. Independent of the selected scene. |
-| `Uws1SchwimmbeckenDimmer` | integer | % | ⚠️ unverified | Dimmer level, 0–100. With DMX it reads 100 for scene 0 and 0 for other scenes; the web app offers the dimmer only without DMX. |
-| `LichtSzene` | integer |  |  | Active light scene, 0-based. 0 is the default scene. |
-| `AppLichtSzene` | integer[] (8) |  | ✅ verified | Scene values [scene, operation, red, green, blue, white, speed, mode]. Also the command to select and edit scenes. See “Light scenes”. |
-| `AppLichtBtnFarben` | integer[] (38) |  |  | Display colors of the web app's scene buttons: two header values, then six values per scene. See “Light scenes”. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `LichtVorhanden` | `has_light` | boolean |  |  | An underwater light is installed. |
+| `LichtDimmbar` | `light_dimmable` | boolean |  |  | The light is dimmable. |
+| `DmxLichtsteuerungVorhanden` | `has_dmx_light` | boolean |  |  | DMX light control is installed (RGBW color scenes). |
+| `Uws1SchwimmbeckenEin` | `light` | boolean |  | ✅ verified | Underwater light 1 in the pool is on. Independent of the selected scene. |
+| `Uws1SchwimmbeckenDimmer` | `light_dimmer` | integer | % | ⚠️ unverified | Dimmer level, 0–100. With DMX it reads 100 for scene 0 and 0 for other scenes; the web app offers the dimmer only without DMX. |
+| `LichtSzene` | `light_scene` | integer |  |  | Active light scene, 0-based. 0 is the default scene. |
+| `AppLichtSzene` | `light_scene_settings` | integer[] (8) |  | ✅ verified | Scene values [scene, operation, red, green, blue, white, speed, mode]. Also the command to select and edit scenes. See “Light scenes”. |
+| `AppLichtBtnFarben` | `light_scene_colors` | integer[] (38) |  |  | Display colors of the web app's scene buttons: two header values, then six values per scene. See “Light scenes”. |
 <!-- /generated -->
 
 ### Light scenes
@@ -125,11 +127,11 @@ button `234, 255, 223, 223`. To know a scene's real values, *get* it (see [comma
 ## Cover
 
 <!-- generated:cover -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `AbdeckungVorhanden` | boolean |  |  | A motorized cover is installed. |
-| `WebAbdeckungSichtbar` | boolean |  |  | Cover control is enabled for the web app. |
-| `AppAbdeckung` | integer[] (7) |  | ✅ verified | Last cover button pressed, and the cover command. Reports no movement and no position. See “Cover”. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `AbdeckungVorhanden` | `has_cover` | boolean |  |  | A motorized cover is installed. |
+| `WebAbdeckungSichtbar` | `cover_control_enabled` | boolean |  |  | Cover control is enabled for the web app. |
+| `AppAbdeckung` | `cover` | integer[] (7) |  | ✅ verified | Last cover button pressed, and the cover command. Reports no movement and no position. See “Cover”. |
 <!-- /generated -->
 
 **`AppAbdeckung`** in state messages:
@@ -161,40 +163,40 @@ What the controller reports, observed while opening, stopping and closing from t
 The web app shows a red alert for these. `true` = active. `Sammelstoerung` is true while any fault is active.
 
 <!-- generated:fault -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `Sammelstoerung` | boolean |  |  | Collective fault: at least one fault is active. |
-| `AlarmLeckageErkannt` | boolean |  | ⚠️ unverified | Leak detected: the Aqua Stop valve was closed because the water meter registered flow while the fresh water valve was closed. Acknowledge by writing false/0. |
-| `AbschaltenWegenDurchflussmangel` | boolean |  | ⚠️ unverified | Filter pump switched off due to insufficient flow. Acknowledge by writing 0. |
-| `AlarmMaxFrischwasserNachspeisung` | boolean |  | ⚠️ unverified | Maximum fresh water refill amount exceeded. Acknowledge by writing 0. |
-| `ErrTestAquaStop1` | boolean |  | ⚠️ unverified | Aqua Stop self-test 1 failed. Acknowledge by writing 0. |
-| `ErrTestAquaStop2` | boolean |  | ⚠️ unverified | Aqua Stop self-test 2 failed. Acknowledge by writing 0. |
-| `pHMinAlarmEin` | boolean |  |  | pH too low (corrosion hazard). |
-| `pHMaxAlarmEin` | boolean |  |  | pH too high (poor disinfection). |
-| `RedoxMinAlarmEin` | boolean |  |  | Redox too low. |
-| `RedoxMaxAlarmEin` | boolean |  |  | Redox too high. |
-| `ChlorMinAlarmEin` | boolean |  |  | Chlorine too low. |
-| `ChlorMaxAlarmEin` | boolean |  |  | Chlorine too high. |
-| `DurchflussmangelMesswertgeber` | boolean |  |  | Insufficient flow at the measuring cell; control not possible. |
-| `DurchflussWaechter` | boolean |  |  | Circulation too low (flow switch); control is switched off. |
-| `FilterPpeStoerung` | boolean |  |  | Filter pump fault. |
-| `Trockenlaufschutz` | boolean |  |  | Dry-run protection triggered. |
-| `SpuelstopExtern` | boolean |  |  | Filter backwash aborted (external stop). |
-| `AbdeckungZeitueberschreitung` | boolean |  |  | Cover timeout; the filter pump is off. |
-| `TemperaturSicherungChlozAlarm` | boolean |  |  | Water too cold for the salt electrolysis unit (BlueClear/Chlorozon); unit switched off. |
-| `ChlorozonAnlageStoerung1` | boolean |  |  | Fault of salt electrolysis unit 1. Datapoints 1–4 exist for units 1–4. |
-| `ChlorozonAnlageStoerung2` | boolean |  |  | Fault of salt electrolysis unit 2. |
-| `ChlorozonAnlageStoerung3` | boolean |  |  | Fault of salt electrolysis unit 3. |
-| `ChlorozonAnlageStoerung4` | boolean |  |  | Fault of salt electrolysis unit 4. |
-| `KomFehlerChlorozonAnlage1` | boolean |  |  | Communication error with salt electrolysis unit 1. |
-| `KomFehlerChlorozonAnlage2` | boolean |  |  | Communication error with salt electrolysis unit 2. |
-| `KomFehlerChlorozonAnlage3` | boolean |  |  | Communication error with salt electrolysis unit 3. |
-| `KomFehlerChlorozonAnlage4` | boolean |  |  | Communication error with salt electrolysis unit 4. |
-| `KomFehlerAnalogmodul` | boolean |  |  | Communication error with the analog module. |
-| `KomFehlerFiltersteuerung` | boolean |  |  | Communication error with the filter control. |
-| `KomFehlerAquaStop` | boolean |  |  | Communication error with Aqua Stop. |
-| `KomFehlerRolloansteuerung` | boolean |  |  | Communication error with the cover control. Do not operate the cover. |
-| `KomFehlerCompactLichtModul` | boolean |  |  | Communication error with the light module. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `Sammelstoerung` | `fault` | boolean |  |  | Collective fault: at least one fault is active. |
+| `AlarmLeckageErkannt` | `leak_detected` | boolean |  | ⚠️ unverified | Leak detected: the Aqua Stop valve was closed because the water meter registered flow while the fresh water valve was closed. Acknowledge by writing false/0. |
+| `AbschaltenWegenDurchflussmangel` | `low_flow_shutdown` | boolean |  | ⚠️ unverified | Filter pump switched off due to insufficient flow. Acknowledge by writing 0. |
+| `AlarmMaxFrischwasserNachspeisung` | `fresh_water_limit_exceeded` | boolean |  | ⚠️ unverified | Maximum fresh water refill amount exceeded. Acknowledge by writing 0. |
+| `ErrTestAquaStop1` | `aqua_stop_test_1_failed` | boolean |  | ⚠️ unverified | Aqua Stop self-test 1 failed. Acknowledge by writing 0. |
+| `ErrTestAquaStop2` | `aqua_stop_test_2_failed` | boolean |  | ⚠️ unverified | Aqua Stop self-test 2 failed. Acknowledge by writing 0. |
+| `pHMinAlarmEin` | `ph_too_low` | boolean |  |  | pH too low (corrosion hazard). |
+| `pHMaxAlarmEin` | `ph_too_high` | boolean |  |  | pH too high (poor disinfection). |
+| `RedoxMinAlarmEin` | `redox_too_low` | boolean |  |  | Redox too low. |
+| `RedoxMaxAlarmEin` | `redox_too_high` | boolean |  |  | Redox too high. |
+| `ChlorMinAlarmEin` | `chlorine_too_low` | boolean |  |  | Chlorine too low. |
+| `ChlorMaxAlarmEin` | `chlorine_too_high` | boolean |  |  | Chlorine too high. |
+| `DurchflussmangelMesswertgeber` | `measuring_cell_low_flow` | boolean |  |  | Insufficient flow at the measuring cell; control not possible. |
+| `DurchflussWaechter` | `circulation_too_low` | boolean |  |  | Circulation too low (flow switch); control is switched off. |
+| `FilterPpeStoerung` | `filter_pump_fault` | boolean |  |  | Filter pump fault. |
+| `Trockenlaufschutz` | `dry_run_protection` | boolean |  |  | Dry-run protection triggered. |
+| `SpuelstopExtern` | `backwash_stopped` | boolean |  |  | Filter backwash aborted (external stop). |
+| `AbdeckungZeitueberschreitung` | `cover_timeout` | boolean |  |  | Cover timeout; the filter pump is off. |
+| `TemperaturSicherungChlozAlarm` | `electrolysis_too_cold` | boolean |  |  | Water too cold for the salt electrolysis unit (BlueClear/Chlorozon); unit switched off. |
+| `ChlorozonAnlageStoerung1` | `electrolysis_1_fault` | boolean |  |  | Fault of salt electrolysis unit 1. Datapoints 1–4 exist for units 1–4. |
+| `ChlorozonAnlageStoerung2` | `electrolysis_2_fault` | boolean |  |  | Fault of salt electrolysis unit 2. |
+| `ChlorozonAnlageStoerung3` | `electrolysis_3_fault` | boolean |  |  | Fault of salt electrolysis unit 3. |
+| `ChlorozonAnlageStoerung4` | `electrolysis_4_fault` | boolean |  |  | Fault of salt electrolysis unit 4. |
+| `KomFehlerChlorozonAnlage1` | `electrolysis_1_communication_error` | boolean |  |  | Communication error with salt electrolysis unit 1. |
+| `KomFehlerChlorozonAnlage2` | `electrolysis_2_communication_error` | boolean |  |  | Communication error with salt electrolysis unit 2. |
+| `KomFehlerChlorozonAnlage3` | `electrolysis_3_communication_error` | boolean |  |  | Communication error with salt electrolysis unit 3. |
+| `KomFehlerChlorozonAnlage4` | `electrolysis_4_communication_error` | boolean |  |  | Communication error with salt electrolysis unit 4. |
+| `KomFehlerAnalogmodul` | `analog_module_communication_error` | boolean |  |  | Communication error with the analog module. |
+| `KomFehlerFiltersteuerung` | `filter_control_communication_error` | boolean |  |  | Communication error with the filter control. |
+| `KomFehlerAquaStop` | `aqua_stop_communication_error` | boolean |  |  | Communication error with Aqua Stop. |
+| `KomFehlerRolloansteuerung` | `cover_control_communication_error` | boolean |  |  | Communication error with the cover control. Do not operate the cover. |
+| `KomFehlerCompactLichtModul` | `light_module_communication_error` | boolean |  |  | Communication error with the light module. |
 <!-- /generated -->
 
 ## Warnings
@@ -202,29 +204,29 @@ The web app shows a red alert for these. `true` = active. `Sammelstoerung` is tr
 The web app shows an information icon for these. `SammelWarnung` is true while any warning is active.
 
 <!-- generated:warning -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `SammelWarnung` | boolean |  |  | Collective warning: at least one warning is active. |
-| `ChlorozonAnlageSalzmangel1` | boolean |  |  | Salt electrolysis unit 1: refill salt. Datapoints 1–4 exist for units 1–4. |
-| `ChlorozonAnlageSalzmangel2` | boolean |  |  | Salt electrolysis unit 2: refill salt. |
-| `ChlorozonAnlageSalzmangel3` | boolean |  |  | Salt electrolysis unit 3: refill salt. |
-| `ChlorozonAnlageSalzmangel4` | boolean |  |  | Salt electrolysis unit 4: refill salt. |
-| `DosiermittelReservePhHeben` | boolean |  |  | pH increaser running low. |
-| `DosiermittelReservePhSenken` | boolean |  |  | pH reducer running low. |
-| `DosiermittelReserveChlor` | boolean |  |  | Chlorine running low. |
-| `DosiermittelReserveFlockung` | boolean |  |  | Flocculant running low. |
-| `DosiermittelLeerPhHeben` | boolean |  |  | pH increaser empty. |
-| `DosiermittelLeerPhSenken` | boolean |  |  | pH reducer empty. |
-| `DosiermittelLeerChlor` | boolean |  |  | Chlorine empty. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `SammelWarnung` | `warning` | boolean |  |  | Collective warning: at least one warning is active. |
+| `ChlorozonAnlageSalzmangel1` | `electrolysis_1_low_salt` | boolean |  |  | Salt electrolysis unit 1: refill salt. Datapoints 1–4 exist for units 1–4. |
+| `ChlorozonAnlageSalzmangel2` | `electrolysis_2_low_salt` | boolean |  |  | Salt electrolysis unit 2: refill salt. |
+| `ChlorozonAnlageSalzmangel3` | `electrolysis_3_low_salt` | boolean |  |  | Salt electrolysis unit 3: refill salt. |
+| `ChlorozonAnlageSalzmangel4` | `electrolysis_4_low_salt` | boolean |  |  | Salt electrolysis unit 4: refill salt. |
+| `DosiermittelReservePhHeben` | `ph_plus_low` | boolean |  |  | pH increaser running low. |
+| `DosiermittelReservePhSenken` | `ph_minus_low` | boolean |  |  | pH reducer running low. |
+| `DosiermittelReserveChlor` | `chlorine_supply_low` | boolean |  |  | Chlorine running low. |
+| `DosiermittelReserveFlockung` | `flocculant_low` | boolean |  |  | Flocculant running low. |
+| `DosiermittelLeerPhHeben` | `ph_plus_empty` | boolean |  |  | pH increaser empty. |
+| `DosiermittelLeerPhSenken` | `ph_minus_empty` | boolean |  |  | pH reducer empty. |
+| `DosiermittelLeerChlor` | `chlorine_supply_empty` | boolean |  |  | Chlorine empty. |
 <!-- /generated -->
 
 ## System
 
 <!-- generated:system -->
-| Datapoint | Type | Unit | Write | Meaning |
-|---|---|---|---|---|
-| `Anlagenname` | string |  |  | Installation name, set on the controller. |
-| `SysSprache` | integer |  |  | Display language of the controller. `0` de-DE, `1` en-US, `2` fr, `3` it, `4` es, `5` ru, `6` nl-NL, `7` tr, `8` nl-BE. |
+| Datapoint | Key | Type | Unit | Write | Meaning |
+|---|---|---|---|---|---|
+| `Anlagenname` | `installation_name` | string |  |  | Installation name, set on the controller. |
+| `SysSprache` | `display_language` | integer |  |  | Display language of the controller. `0` de-DE, `1` en-US, `2` fr, `3` it, `4` es, `5` ru, `6` nl-NL, `7` tr, `8` nl-BE. |
 <!-- /generated -->
 
 ## Not sent by this controller

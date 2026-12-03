@@ -222,6 +222,14 @@ def discover(network=None):
 
 # --- Command line ----------------------------------------------------------------------------------------------
 
+def english(state):
+    """Renames the datapoints to the English keys of spec/datapoints.json (unknown names stay as they are)."""
+    catalog = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "spec", "datapoints.json")
+    with open(catalog, encoding="utf-8") as file:
+        keys = {dp["name"]: dp["key"] for dp in json.load(file)["datapoints"]}
+    return {keys.get(name, name): value for name, value in state.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -231,6 +239,7 @@ def main():
         command = sub.add_parser(name, help=help_text)
         command.add_argument("host")
         command.add_argument("--password", default=os.environ.get("OSPA_PASSWORD", ""))
+        command.add_argument("--keys", action="store_true", help="English keys from spec/datapoints.json")
     args = parser.parse_args()
 
     if args.command == "discover":
@@ -247,11 +256,13 @@ def main():
     try:
         state = connection.read_full_state()
         if args.command == "state":
-            print(json.dumps(state, indent=2, ensure_ascii=False))
+            print(json.dumps(english(state) if args.keys else state, indent=2, ensure_ascii=False))
             return
         valid = "valid" if state.get("WasserwerteGueltig") else "not valid, pump off"
         print(f"{state.get('Anlagenname', '?')}: {len(state)} datapoints, water values {valid}", file=sys.stderr)
         for message in connection.messages():
+            if args.keys:
+                message = english({key[2:]: value for key, value in message.items() if key.startswith("m_")})
             print(time.strftime("%H:%M:%S"), json.dumps(message, ensure_ascii=False), flush=True)
     except KeyboardInterrupt:
         pass
