@@ -10,7 +10,10 @@ the right state in a client.
   now and then, although `WasserwerteGueltig` was `false`.
 - **Pump running**: water values about every 1–3 seconds each, every message holding only the values that changed.
 - **Any login, by any client**, sends the full state to every connected client again.
-- Changes made elsewhere (web app, controller display, timer program) reach all clients within a second.
+- Changes made elsewhere (web app, controller display) reach all clients within a second.
+- **Exception: the timer program.** Two windows changed on the controller's display were not pushed to a connected
+  client. The new `FilterLaufzeiten` only arrived with the next full state, after another login. A client that
+  shows the program should reconnect now and then, for example when the app returns to the foreground.
 
 ## Pump start
 

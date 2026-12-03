@@ -60,8 +60,10 @@ there while the pool was at 6 °C). The controller still sends changes of them. 
 ```
 
 - `start`, `end`: seconds since local midnight (`43200` = 12:00, `86400` = 24:00).
-- `mask`: weekday bits. `254` (`0b11111110`, bits 1–7) = every day, `0` = window disabled. Bit 0 is unused.
-  Which bit is which weekday is **unconfirmed**; bit 1 = Monday … bit 7 = Sunday is a plausible guess.
+- `mask`: weekday bits, **Monday in the highest bit**: bit 7 = Monday, 6 = Tuesday, 5 = Wednesday, 4 = Thursday,
+  3 = Friday, 2 = Saturday, 1 = Sunday. Bit 0 is unused. `254` (`0b11111110`) = every day, `128` = Monday only,
+  `8` = Friday only, `0` = window disabled. Confirmed by setting single-day windows on the controller's display.
+  For an ISO weekday `d` (1 = Monday … 7 = Sunday) the bit is `1 << (8 - d)`.
 - `trailing`: always `2` so far, meaning unknown.
 
 Example, confirmed on the controller's display: `[43200, 57600, 254, 46800, 86400, 0, 0, 0, 0, 2]` = the pump runs

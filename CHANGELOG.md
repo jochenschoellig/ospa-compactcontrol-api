@@ -10,6 +10,9 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 - The controller does not check the `Origin` header.
 - The controller closes a connection after about 5 minutes without a message from the client; the heartbeat keeps
   it open.
+- The weekday bits of the filter timer program: bit 7 is Monday, bit 1 is Sunday.
+- Changes to the timer program made on the controller's display are not pushed; they arrive with the next full
+  state.
 - Simulator: at most four connections at once, and closes connections after 5 minutes without a message, like the
   real controller.
 

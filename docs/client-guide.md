@@ -68,8 +68,8 @@ From `FilteranlageBetrieb`, `FilterpumpeVoruebergehendSchalten` and `FilterLaufz
 | no | `0` | “starts at *start of the next window*” |
 | no | `2` | “temporarily off, starts at *start of the next window*” (the override ends there) |
 
-A window applies to a day when its weekday bit is set (bit order unconfirmed, see
-[datapoints.md](datapoints.md#filter-timer-program)). Offer the temporary switch only while `FilterBetriebsart` is
+A window applies to a day when its weekday bit is set: Monday is bit 7, Sunday bit 1, so for an ISO weekday `d`
+test `mask & (1 << (8 - d))` (see [datapoints.md](datapoints.md#filter-timer-program)). Offer the temporary switch only while `FilterBetriebsart` is
 `2`.
 
 ## Light

@@ -5,7 +5,8 @@ Known gaps. Observations from other installations and firmware versions are welc
 
 ## Datapoints
 
-- `FilterLaufzeiten`: which weekday bit is which day, and the meaning of the trailing value (`2`).
+- `FilterLaufzeiten`: the meaning of the trailing value (`2`).
+- Whether the controller ever pushes a changed timer program, or only sends it with the full state after a login.
 - `FilterBetriebsart`: values other than `2`.
 - `AppAbdeckung`: the large numbers in the open and close commands; whether indices 2 and 4 (moving) are ever set;
   whether a key switch or remote control at the pool is reported.
