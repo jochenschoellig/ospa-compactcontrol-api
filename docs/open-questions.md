@@ -13,6 +13,9 @@ Known gaps. Observations from other installations and firmware versions are welc
 - `AppLichtBtnFarben`: the first two values; number and names of the scenes (the web app reads
   `s_NameLichtszene1` … `s_NameLichtszene9`, but where the controller provides them is unknown).
 - `Halblast`, `SbEin`: exact meaning.
+- Whether a datapoint shows a running filter backwash; so far only `WasserwerteGueltig` turning `false` for three
+  minutes while the pump runs (see [behavior.md](behavior.md#filter-backwash)).
+- Whether the fresh water refill only runs while the filter pump runs.
 
 ## Commands
 

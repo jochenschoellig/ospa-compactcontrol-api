@@ -4,6 +4,13 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Behavior: how the water values settle after the timer program's pump start on two days, including a second
+  chlorine rise about 8 minutes after the start; fresh water refills after a pump start and after a filter
+  backwash; how a filter backwash shows (`WasserwerteGueltig` false for three minutes while the pump runs); rare
+  failures when reconnecting right after closing a connection.
+
 ## [0.3.0] - 2026-12-03
 
 ### Added

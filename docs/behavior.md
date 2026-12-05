@@ -31,8 +31,25 @@ measure the water that stood in the pipes and the equipment room. In this record
 21.0 °C to about 6 °C (the real pool temperature) within about three minutes, pH rose from 6.80 to over 7.2, and
 chlorine peaked at 0.49 mg/l before falling. All values were stable after about five minutes.
 
+The same at the timer program's daily start, observed on two days (2026-12-04 and 2026-12-05) with a pool at
+about 5.5 °C. The pump started at 12:00:20, the values were valid from 12:00:21:
+
+| Value | At 12:00:21 | Then |
+|---|---|---|
+| Temperature | 21.0 °C | 0.1 °C about every 3 s at first, then slower; 6.0 °C after about 4 min, the final 5.5 °C after 5 min 30 s |
+| pH | 6.77–6.81 | dipped to 6.77, then rose to 7.2 within about 2 min and to 7.24 after about 3 min, then fell slowly to 7.17 |
+| Chlorine | 0.05–0.12 mg/l | rose to 0.65–0.69 mg/l within about 15 s, then fell to about 0.4 mg/l within 2 min |
+| Redox | 700–709 mV | rose slowly, by about 1 mV a minute |
+
+**Chlorine rises a second time.** About 8 min 10 s after the pump start, on both days, chlorine jumped from about
+0.4 to about 0.6 mg/l within 10–20 seconds, then rose slowly to about 0.75 mg/l over the next 20 minutes.
+*(Inferred by the installation's owner:* the controller first measures for a while after a pump start and then
+doses chlorine.)
+
 A practical rule: treat the values as settled once each stayed within a small band for 30 seconds
-(temperature 0.1 °C, pH 0.02, chlorine 0.03 mg/l, redox 3 mV).
+(temperature 0.1 °C, pH 0.02, chlorine 0.03 mg/l, redox 3 mV). With this rule the values counted as settled about
+4 min 30 s after the pump start, while the temperature still fell from 5.7 to 5.5 °C for another minute, and before
+the second chlorine rise. A 60-second window would have waited for the final temperature.
 
 ## Pump stop
 
@@ -60,8 +77,30 @@ Then the controller reset it and started the pump:
 
 ## Fresh water refill
 
-`{"m_MvFrischwasser": true}`, 23 seconds later `{"m_MvFrischwasser": false}`, about 35 minutes after the pump
-started.
+`MvFrischwasser` is the only sign of a refill; the controller reports no amount.
+
+| Observed | Valve open | Duration |
+|---|---|---|
+| About 35 minutes after a pump start | `true`, then `false` | 23 s |
+| After the timer program's pump start at 12:00:20, two days in a row | 12:01:44–12:03:07 (and about 12:01–12:03 the day before) | about 1.5–2 min |
+| Right after the filter backwash (see below) | 13:03:18–13:23:13 | 19 min 55 s |
+
+*(Inferred:* the controller refills only while the pump runs, so the water lost since the last run is made up
+right after the next start.)
+
+## Filter backwash
+
+On this installation the timer runs an automatic backwash on Fridays at 13:00. Observed on 2026-12-04, with the
+pump running since 12:00:
+
+| Time | Message |
+|---|---|
+| 13:00:19 | `{"m_WasserwerteGueltig": false}` |
+| 13:03:18 | `{"m_MvFrischwasser": true}`, closed again at 13:23:13 |
+| 13:03:19 | `{"m_WasserwerteGueltig": true}`, the water values continue where they were (no settling) |
+
+`FilteranlageBetrieb` stayed `true` throughout. The recording (a Home Assistant history) holds only some
+datapoints, `SbEin` not among them, so whether another datapoint marks the backwash is open.
 
 ## Writes
 
@@ -83,3 +122,5 @@ Travel times differ per installation; let users set it if your client estimates 
 - The controller does not answer the heartbeat, but closes a connection after about 5 minutes without any message
   from the client.
 - The web app reconnects every 3 seconds after a connection loss, without limit.
+- Reconnecting right after closing a connection (a client refreshing its full state once an hour) failed twice in
+  about 40 attempts: no answer within 10 seconds. The next attempt, 3 seconds later, succeeded both times.
