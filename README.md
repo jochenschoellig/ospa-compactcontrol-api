@@ -29,17 +29,26 @@ machine-readable spec, recorded messages, a dependency-free Python client and a 
 | Writing | Send a datapoint with its new value: `{"m_TempSoll_1":28.2}`. The controller confirms by pushing the value back to all clients. No error messages. |
 | Datapoints | German names from the firmware: `TempIst_1_2` actual temperature, `WasserwerteGueltig` water values valid, `Uws1SchwimmbeckenEin` light on, … Each has a stable English key for your code: `water_temperature`, `water_values_valid`, `light`. |
 
-```
-Client                                      Controller
-  |---- WebSocket handshake GET /user -------->|
-  |<--- {"accessKey":"848873933"} -------------|
-  |---- {"accessKeyBack":"c4b96d38…"} -------->|   sha1("848873933" + "")
-  |<--- {"accessAllowed":true} ----------------|
-  |<--- {"m_TempIst_1_2":20.2, …} -------------|   full state, 2 messages
-  |---- {"code":200,"msg":"heartbeat"} ------->|   every 10 s
-  |<--- {"m_TempIst_1_2":20.3} ----------------|   changes only
-  |---- {"m_TempSoll_1":28.2} ---------------->|   write
-  |<--- {"m_TempSoll_1":28.2} -----------------|   confirmation
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Controller
+    C->>S: WebSocket handshake GET /user
+    S->>C: {"accessKey":"848873933"}
+    C->>S: {"accessKeyBack":"c4b96d38…"}
+    Note right of C: sha1("848873933" + password)
+    S->>C: {"accessAllowed":true}
+    S->>C: {"m_TempIst_1_2":20.2, …}
+    Note over C,S: full state, 77 datapoints in 2 messages
+    loop every 10 s
+        C-)S: {"code":200,"msg":"heartbeat"}
+    end
+    S->>C: {"m_TempIst_1_2":20.3}
+    Note over C,S: then only changes
+    C->>S: {"m_TempSoll_1":28.2}
+    S->>C: {"m_TempSoll_1":28.2}
+    Note over C,S: a write, confirmed by the echo
 ```
 
 ## Quickstart

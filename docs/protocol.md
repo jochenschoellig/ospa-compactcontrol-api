@@ -46,19 +46,31 @@ seconds. [`examples/python/ospa.py discover`](../examples/python/ospa.py) implem
 
 ## Session
 
-```
-Client                                      Controller
-  |---- WebSocket handshake GET /user -------->|
-  |<--- {"accessKey":"848873933"} -------------|  challenge
-  |---- {"accessKeyBack":"c4b96d38…"} -------->|  answer
-  |<--- {"accessAllowed":true} ----------------|  result
-  |<--- {"m_TempIst_1_2":20.2, … 42 keys} -----|  full state, part 1
-  |<--- {"m_ChlorozonAnlageStoerung2":…, 35} --|  full state, part 2
-  |                                            |
-  |---- {"code":200,"msg":"heartbeat"} ------->|  every 10 s, no answer
-  |<--- {"m_TempIst_1_2":20.3} ----------------|  changes only
-  |---- {"m_TempSoll_1":28} ------------------>|  a write
-  |<--- {"m_TempSoll_1":28.0} -----------------|  its confirmation
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Controller
+    rect rgba(127, 127, 127, 0.1)
+        Note over C,S: Login
+        C->>S: WebSocket handshake GET /user
+        S->>C: challenge {"accessKey":"848873933"}
+        C->>S: answer {"accessKeyBack":"c4b96d38…"}
+        S->>C: result {"accessAllowed":true}
+    end
+    rect rgba(127, 127, 127, 0.1)
+        Note over C,S: Full state, two messages within about 40 ms
+        S->>C: {"m_TempIst_1_2":20.2, … 42 keys}
+        S->>C: {"m_ChlorozonAnlageStoerung2":…, 35 keys}
+    end
+    loop every 10 s, no answer
+        C-)S: {"code":200,"msg":"heartbeat"}
+    end
+    rect rgba(127, 127, 127, 0.1)
+        Note over C,S: Then only changes
+        S->>C: {"m_TempIst_1_2":20.3}
+        C->>S: write {"m_TempSoll_1":28}
+        S->>C: confirmation {"m_TempSoll_1":28.0}
+    end
 ```
 
 1. Open the WebSocket.
