@@ -4,6 +4,8 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
 ### Added
 
 - Behavior: how the water values settle after the timer program's pump start on two days, including a second
@@ -14,6 +16,11 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
   the controller's display. Changing to `1` resets `FilterpumpeVoruebergehendSchalten` to `0`. New in
   `spec/datapoints.json` as `enum`, in the behavior and the client guide.
 - `HeizungEin` was only seen while the filter pump runs.
+- README: link to the Home Assistant integration.
+
+### Changed
+
+- The session in the README and in `docs/protocol.md` is a Mermaid sequence diagram instead of ASCII art.
 
 ## [0.3.0] - 2026-12-03
 
@@ -57,7 +64,8 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
   does not.
 - Light scene speed: 0 is slow, 255 is fast.
 
-[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/releases/tag/v0.1.0
