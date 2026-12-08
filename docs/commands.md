@@ -96,7 +96,8 @@ blue, white, speed, mode]` (layout in [datapoints.md](datapoints.md#light-scenes
 
 - `1` = temporarily on, `2` = temporarily off, `0` = back to the timer program (the web app sends `0` when the user
   presses the active button again).
-- Only allowed while `FilterBetriebsart` is `2` (timer program). Otherwise the web app shows
+- Only allowed while `FilterBetriebsart` is `2` (timer program); `0` (on) and `1` (off) are set on the
+  controller's display. Otherwise the web app shows
   “Betrieb über Uhr erforderlich” (timer operation required) and sends nothing.
 - The controller reports the override at once, the pump state about 2 s later and valid water values after about
   3 s. See [behavior.md](behavior.md#pump-start) for the full sequence.

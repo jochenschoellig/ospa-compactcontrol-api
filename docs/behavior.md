@@ -75,6 +75,32 @@ Then the controller reset it and started the pump:
 
 “Temporarily on” (`1`) also stayed until it was changed; switching from on to off went from `1` directly to `2`.
 
+## Filter mode
+
+The filter mode (`FilterBetriebsart`) is set on the controller's display: “Ein” (`0`), “Aus” (`1`) or “Uhrzeit”
+(`2`, timer program). Recorded on 2026-12-08 on a real controller, starting in mode `2` with the pump running
+temporarily on (`FilterpumpeVoruebergehendSchalten` `1`), outside the program's windows:
+
+| Time | Display | Message |
+|---|---|---|
+| 08:54:22 | Aus | `{"m_FilterBetriebsart": 1}` |
+| 08:54:23 | | `{"m_FilterpumpeVoruebergehendSchalten": 0}` |
+| 08:54:26 | | `{"m_SbEin": false, "m_FilteranlageBetrieb": false}`, then `WasserwerteGueltig` and `HeizungEin` `false` |
+| 08:54:40 | Ein | `{"m_FilterBetriebsart": 0}` |
+| 08:54:42 | | `{"m_SbEin": true, "m_FilteranlageBetrieb": true}`, valid water values 1 s later |
+| 08:55:08 | Aus | `{"m_FilterBetriebsart": 1}`, the pump stops 2 s later |
+| 08:55:27 | Uhrzeit | `{"m_FilterBetriebsart": 2}`, the pump stays off (no window active) |
+
+- Every change reached the connected client within a second; the pump followed after 2–4 s.
+- **Changing to “Aus” resets the override** to `0`, unasked. It did not return when the mode went back to `2`.
+- The water values behave as after any [pump start](#pump-start) or [pump stop](#pump-stop).
+- `HeizungEin` turned off together with the pump. After the two other pump starts that morning it turned on again
+  after about 1 and 5 minutes; during the 26 s in mode `0` it did not.
+  *(Inferred:* the heating only runs while the pump runs.)
+
+Not yet recorded: what the controller does with a write of `FilterpumpeVoruebergehendSchalten` in mode `0` or
+`1` (the web app does not send one), and whether mode `0` ends by itself.
+
 ## Fresh water refill
 
 `MvFrischwasser` is the only sign of a refill; the controller reports no amount.

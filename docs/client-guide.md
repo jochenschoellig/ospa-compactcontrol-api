@@ -59,7 +59,14 @@ wait until state["TempSoll_1"] == 28.2   (timeout 5 s)
 
 ## Filter pump status
 
-From `FilteranlageBetrieb`, `FilterpumpeVoruebergehendSchalten` and `FilterLaufzeiten`:
+From `FilterBetriebsart`, `FilteranlageBetrieb`, `FilterpumpeVoruebergehendSchalten` and `FilterLaufzeiten`.
+Check the mode first: the timer program only applies in mode `2`.
+
+| Mode | Show |
+|---|---|
+| `0` | “on” (continuous; it ran outside the program's windows) |
+| `1` | “off” *(inferred:* the timer program does not start it; not yet seen at a window start) |
+| `2` | see the next table |
 
 | Running | Override | Show |
 |---|---|---|
@@ -70,7 +77,7 @@ From `FilteranlageBetrieb`, `FilterpumpeVoruebergehendSchalten` and `FilterLaufz
 
 A window applies to a day when its weekday bit is set: Monday is bit 7, Sunday bit 1, so for an ISO weekday `d`
 test `mask & (1 << (8 - d))` (see [datapoints.md](datapoints.md#filter-timer-program)). Offer the temporary switch only while `FilterBetriebsart` is
-`2`.
+`2`; otherwise say that the mode was set on the controller's display.
 
 ## Light
 

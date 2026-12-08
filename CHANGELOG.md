@@ -10,6 +10,10 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
   chlorine rise about 8 minutes after the start; fresh water refills after a pump start and after a filter
   backwash; how a filter backwash shows (`WasserwerteGueltig` false for three minutes while the pump runs); rare
   failures when reconnecting right after closing a connection.
+- `FilterBetriebsart` values, observed on a real controller: `0` on (continuous), `1` off, `2` timer program, set on
+  the controller's display. Changing to `1` resets `FilterpumpeVoruebergehendSchalten` to `0`. New in
+  `spec/datapoints.json` as `enum`, in the behavior and the client guide.
+- `HeizungEin` was only seen while the filter pump runs.
 
 ## [0.3.0] - 2026-12-03
 

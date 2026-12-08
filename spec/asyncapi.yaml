@@ -219,7 +219,7 @@ components:
                   minimum: 0
                   maximum: 255
           - title: Filter pump override (1 and 2 verified, 0 unverified)
-            description: 0 back to the timer program, 1 temporarily on, 2 temporarily off. Only while FilterBetriebsart is 2.
+            description: 0 back to the timer program, 1 temporarily on, 2 temporarily off. Only while FilterBetriebsart is 2 (timer program); 0 (on) and 1 (off) are set on the controller's display.
             required: [m_FilterpumpeVoruebergehendSchalten]
             properties:
               m_FilterpumpeVoruebergehendSchalten:

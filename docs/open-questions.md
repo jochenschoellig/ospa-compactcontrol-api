@@ -7,12 +7,11 @@ Known gaps. Observations from other installations and firmware versions are welc
 
 - `FilterLaufzeiten`: the meaning of the trailing value (`2`).
 - Whether the controller ever pushes a changed timer program, or only sends it with the full state after a login.
-- `FilterBetriebsart`: values other than `2`.
 - `AppAbdeckung`: the large numbers in the open and close commands; whether indices 2 and 4 (moving) are ever set;
   whether a key switch or remote control at the pool is reported.
 - `AppLichtBtnFarben`: the first two values; number and names of the scenes (the web app reads
   `s_NameLichtszene1` … `s_NameLichtszene9`, but where the controller provides them is unknown).
-- `Halblast`, `SbEin`: exact meaning.
+- `Halblast`, `SbEin`: exact meaning. `SbEin` has so far always changed together with `FilteranlageBetrieb`.
 - Whether a datapoint shows a running filter backwash; so far only `WasserwerteGueltig` turning `false` for three
   minutes while the pump runs (see [behavior.md](behavior.md#filter-backwash)).
 - Whether the fresh water refill only runs while the filter pump runs.
