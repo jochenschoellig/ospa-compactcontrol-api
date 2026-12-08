@@ -96,7 +96,9 @@ python3 examples/python/set_target_temperature.py 127.0.0.1 28.2
 
 - [**Lido**](https://github.com/jochenschoellig/lido-app): native app for iPhone, iPad and Mac (Swift, SwiftUI).
   Its Swift package `OspaKit` is a complete client implementation.
-- *Home Assistant integration: planned.*
+- [**Ospa-CompactControl Web S for Home Assistant**](https://github.com/jochenschoellig/ha-ospa-compactcontrol):
+  custom integration for the Home Assistant Marketplace (HACS). Water values, filter pump and mode, heating, faults;
+  controls only behind an option.
 
 Built something? Open a pull request to add it.
 
