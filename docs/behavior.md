@@ -109,15 +109,15 @@ Not yet recorded: what the controller does with a write of `FilterpumpeVorueberg
 |---|---|---|
 | About 35 minutes after a pump start | `true`, then `false` | 23 s |
 | After the timer program's pump start at 12:00:20, two days in a row | 12:01:44–12:03:07 (and about 12:01–12:03 the day before) | about 1.5–2 min |
-| Right after the filter backwash (see below) | 13:03:18–13:23:13 | 19 min 55 s |
+| Right after the filter backwash (see below), two Fridays | 13:03:18–13:23:13, a week later 13:03:16–13:17:12 | 19 min 55 s, 13 min 56 s |
 
 *(Inferred:* the controller refills only while the pump runs, so the water lost since the last run is made up
 right after the next start.)
 
 ## Filter backwash
 
-On this installation the timer runs an automatic backwash on Fridays at 13:00. Observed on 2026-12-04, with the
-pump running since 12:00:
+On this installation the timer runs an automatic backwash on Fridays at 13:00, set on the controller's display.
+None of the 77 datapoints holds that schedule. Observed on 2026-12-04, with the pump running since 12:00:
 
 | Time | Message |
 |---|---|
@@ -127,6 +127,14 @@ pump running since 12:00:
 
 `FilteranlageBetrieb` stayed `true` throughout. The recording (a Home Assistant history) holds only some
 datapoints, `SbEin` not among them, so whether another datapoint marks the backwash is open.
+
+A week later, on 2026-12-11, the same sequence to within two seconds: `WasserwerteGueltig` `false` at 13:00:17 and
+`true` again at 13:03:17, the pump running throughout, the fresh water valve open 13:03:16–13:17:12. No other
+datapoint in the Home Assistant history changed.
+
+*(Inferred:* a client can recognize a running backwash as `WasserwerteGueltig` turning `false` while
+`FilteranlageBetrieb` stays `true`, and its end when the values are valid again. The values that follow continue
+where they were, so this is no pump start and the water values need not settle.)
 
 ## Writes
 

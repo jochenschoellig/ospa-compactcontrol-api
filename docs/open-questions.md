@@ -13,7 +13,8 @@ Known gaps. Observations from other installations and firmware versions are welc
   `s_NameLichtszene1` … `s_NameLichtszene9`, but where the controller provides them is unknown).
 - `Halblast`, `SbEin`: exact meaning. `SbEin` has so far always changed together with `FilteranlageBetrieb`.
 - Whether a datapoint shows a running filter backwash; so far only `WasserwerteGueltig` turning `false` for three
-  minutes while the pump runs (see [behavior.md](behavior.md#filter-backwash)).
+  minutes while the pump runs, seen on two Fridays (see [behavior.md](behavior.md#filter-backwash)). Whether
+  anything else makes the water values invalid while the pump runs.
 - Whether the fresh water refill only runs while the filter pump runs.
 
 ## Commands

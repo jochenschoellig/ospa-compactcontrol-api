@@ -4,6 +4,11 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Behavior: a second filter backwash a week later, with the same sequence, and how a client can recognize a running
+  backwash; the backwash schedule is not among the datapoints.
+
 ## [0.4.0] - 2026-12-08
 
 ### Added
