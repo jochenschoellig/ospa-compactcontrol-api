@@ -4,6 +4,12 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Behavior: a third filter backwash with the same sequence, and the refill after it; no other datapoint shown by the
+  Home Assistant integration changed. How a client tells a backwash from a pump start, a pump stop and insufficient
+  flow at the measuring cell.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

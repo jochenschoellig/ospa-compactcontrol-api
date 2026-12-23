@@ -109,7 +109,7 @@ Not yet recorded: what the controller does with a write of `FilterpumpeVorueberg
 |---|---|---|
 | About 35 minutes after a pump start | `true`, then `false` | 23 s |
 | After the timer program's pump start at 12:00:20, two days in a row | 12:01:44–12:03:07 (and about 12:01–12:03 the day before) | about 1.5–2 min |
-| Right after the filter backwash (see below), two Fridays | 13:03:18–13:23:13, a week later 13:03:16–13:17:12 | 19 min 55 s, 13 min 56 s |
+| Right after the filter backwash (see below), three Fridays | 13:03:18–13:23:13, a week later 13:03:16–13:17:12, another week later 13:03:15–13:23:05 | 19 min 55 s, 13 min 56 s, 19 min 50 s |
 
 *(Inferred:* the controller refills only while the pump runs, so the water lost since the last run is made up
 right after the next start.)
@@ -132,9 +132,18 @@ A week later, on 2026-12-11, the same sequence to within two seconds: `Wasserwer
 `true` again at 13:03:17, the pump running throughout, the fresh water valve open 13:03:16–13:17:12. No other
 datapoint in the Home Assistant history changed.
 
+On 2026-12-18 again: `WasserwerteGueltig` `false` from 13:00:15 to 13:03:15, the pump running throughout, the fresh
+water valve open 13:03:15–13:23:05. Water temperature and pH continued at the values from before (5.9 °C, 7.18).
+This history comes from the Home Assistant integration and holds every datapoint it shows; apart from these and the
+water values, none changed between 12:55 and 13:30, `DurchflussmangelMesswertgeber` and `SpuelstopExtern` included.
+`SbEin` is not among them.
+
 *(Inferred:* a client can recognize a running backwash as `WasserwerteGueltig` turning `false` while
 `FilteranlageBetrieb` stays `true`, and its end when the values are valid again. The values that follow continue
-where they were, so this is no pump start and the water values need not settle.)
+where they were, so this is no pump start and the water values need not settle. To tell it from a pump start
+(the values are invalid before the pump runs) and a pump stop (the pump stops before the values turn invalid),
+count it as a backwash only when the pump already ran with valid values before they turned invalid. Insufficient
+flow at the measuring cell (`DurchflussmangelMesswertgeber`) also makes the values invalid; that is no backwash.)
 
 ## Writes
 
