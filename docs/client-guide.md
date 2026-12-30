@@ -77,7 +77,7 @@ Check the mode first: the timer program only applies in mode `2`.
 
 A window applies to a day when its weekday bit is set: Monday is bit 7, Sunday bit 1, so for an ISO weekday `d`
 test `mask & (1 << (8 - d))` (see [datapoints.md](datapoints.md#filter-timer-program)). Offer the temporary switch only while `FilterBetriebsart` is
-`2`; otherwise say that the mode was set on the controller's display.
+`2`; otherwise offer the [filter mode](commands.md#filter-mode) instead.
 
 ## Light
 

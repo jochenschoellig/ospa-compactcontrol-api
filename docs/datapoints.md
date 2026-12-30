@@ -43,7 +43,7 @@ there while the pool was at 6 °C). The controller still sends changes of them. 
 |---|---|---|---|---|---|
 | `FilteranlageBetrieb` | `filter_pump_running` | boolean |  |  | Filter pump is running. |
 | `SbEin` | `pool_operation` | boolean |  |  | Pool operation on. Changed together with FilteranlageBetrieb at every recorded pump start and stop, also when the filter mode changed. *(inferred)* |
-| `FilterBetriebsart` | `filter_mode` | integer |  |  | Filter operating mode, set on the controller's display (Ein, Aus, Uhrzeit). Observed on a real controller. Temporary on/off is only allowed in mode 2. Changing to 1 resets FilterpumpeVoruebergehendSchalten to 0. `0` on, the pump runs continuously, `1` off, `2` timer program. |
+| `FilterBetriebsart` | `filter_mode` | integer |  |  | Filter operating mode, as on the controller's display (Ein, Aus, Uhrzeit). Observed on a real controller. Writable, although the web app never writes it (verified). Temporary on/off is only allowed in mode 2. Changing to 1 resets FilterpumpeVoruebergehendSchalten to 0. `0` on, the pump runs continuously, `1` off, `2` timer program. |
 | `FilterLaufzeiten` | `filter_schedule` | integer[] (10) |  |  | Filter timer program: three windows of [start, end, weekday mask] plus one trailing value. See “Filter timer program”. |
 | `FilterpumpeVoruebergehendSchalten` | `filter_pump_override` | integer |  | ✅ verified | Temporary manual override of the filter pump. The controller resets it to 0 at the next program start. `0` none, follow the timer program, `1` temporarily on, `2` temporarily off. |
 | `Halblast` | `half_load` | boolean |  |  | Half-load operation (reduced pump speed). *(inferred)* |

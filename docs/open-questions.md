@@ -21,7 +21,8 @@ Known gaps. Observations from other installations and firmware versions are welc
 
 - The commands marked ⚠️ in [commands.md](commands.md): dimmer, back to timer program, gutter cleaning,
   acknowledging alarms.
-- Whether the controller accepts writes to datapoints the web app never writes, and what happens then.
+- Whether the controller accepts writes to other datapoints the web app never writes (it accepted
+  `FilterBetriebsart`), and what happens then.
 - Whether the controller ever rejects a write, and how (no error message has been seen).
 
 ## Connection

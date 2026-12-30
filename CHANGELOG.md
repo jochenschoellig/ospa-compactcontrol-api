@@ -4,11 +4,21 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+
 ### Added
 
+- Command: set the filter mode with `{"m_FilterBetriebsart": 0}` (on), `1` (off) or `2` (timer program), verified on
+  a real controller. The web app never sends it; the controller and its display follow as when switching on the
+  display. In `commands.md`, `spec/asyncapi.yaml` and the simulator.
 - Behavior: a third filter backwash with the same sequence, and the refill after it; no other datapoint shown by the
   Home Assistant integration changed. How a client tells a backwash from a pump start, a pump stop and insufficient
   flow at the measuring cell.
+
+### Changed
+
+- `FilterBetriebsart` is no longer described as display-only; the client guide offers the filter mode when the
+  temporary switch is locked.
 
 ## [0.5.0] - 2026-12-15
 
@@ -77,7 +87,8 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
   does not.
 - Light scene speed: 0 is slow, 255 is fast.
 
-[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jochenschoellig/ospa-compactcontrol-api/compare/v0.2.0...v0.3.0

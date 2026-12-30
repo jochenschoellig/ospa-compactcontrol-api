@@ -1,7 +1,7 @@
 asyncapi: 3.0.0
 info:
   title: Ospa-CompactControl Web S local WebSocket API (unofficial)
-  version: 0.5.0
+  version: 0.6.0
   description: |
     The local network interface of the Ospa-CompactControl Web S pool controller, reverse engineered from its
     built-in web app (2.0.0, build target CCS) and from observing one installation. Unofficial; not affiliated with
@@ -218,8 +218,15 @@ components:
                   type: integer
                   minimum: 0
                   maximum: 255
+          - title: Filter mode (verified, not sent by the web app)
+            description: 0 on (the pump runs continuously), 1 off, 2 timer program. The pump follows about 3 s later.
+            required: [m_FilterBetriebsart]
+            properties:
+              m_FilterBetriebsart:
+                type: integer
+                enum: [0, 1, 2]
           - title: Filter pump override (1 and 2 verified, 0 unverified)
-            description: 0 back to the timer program, 1 temporarily on, 2 temporarily off. Only while FilterBetriebsart is 2 (timer program); 0 (on) and 1 (off) are set on the controller's display.
+            description: 0 back to the timer program, 1 temporarily on, 2 temporarily off. Only while FilterBetriebsart is 2 (timer program).
             required: [m_FilterpumpeVoruebergehendSchalten]
             properties:
               m_FilterpumpeVoruebergehendSchalten:

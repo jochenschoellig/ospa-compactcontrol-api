@@ -35,6 +35,7 @@ frame on the logged-in connection.
 | Preview light scene | `{"m_AppLichtSzene": [scene, 2, r, g, b, w, speed, mode]}` | ✅ |
 | Save light scene | `{"m_AppLichtSzene": [scene, 3, r, g, b, w, speed, mode]}` | ✅ |
 | Cancel light scene edit | `{"m_AppLichtSzene": [scene, 4, 0, 0, 0, 0, 0, 0]}` | ✅ |
+| Filter mode on / off / timer program | `{"m_FilterBetriebsart": 0}` / `1` / `2` | ✅ not in the web app, see [Filter mode](#filter-mode) |
 | Filter pump temporarily on | `{"m_FilterpumpeVoruebergehendSchalten": 1}` | ✅ |
 | Filter pump temporarily off | `{"m_FilterpumpeVoruebergehendSchalten": 2}` | ✅ |
 | Filter pump back to the timer program | `{"m_FilterpumpeVoruebergehendSchalten": 0}` | ⚠️ |
@@ -96,13 +97,28 @@ blue, white, speed, mode]` (layout in [datapoints.md](datapoints.md#light-scenes
 
 - `1` = temporarily on, `2` = temporarily off, `0` = back to the timer program (the web app sends `0` when the user
   presses the active button again).
-- Only allowed while `FilterBetriebsart` is `2` (timer program); `0` (on) and `1` (off) are set on the
-  controller's display. Otherwise the web app shows
-  “Betrieb über Uhr erforderlich” (timer operation required) and sends nothing.
+- Only allowed while `FilterBetriebsart` is `2` (timer program). Otherwise the web app shows
+  “Betrieb über Uhr erforderlich” (timer operation required) and sends nothing. A client can switch the
+  [filter mode](#filter-mode) to `2` first.
 - The controller reports the override at once, the pump state about 2 s later and valid water values after about
   3 s. See [behavior.md](behavior.md#pump-start) for the full sequence.
 - **“Temporarily” lasts until the next start of the timer program.** Then the controller resets the override to
   `0` and follows the program again. Switching from on to off goes directly from `1` to `2`.
+
+## Filter mode
+
+```json
+{"m_FilterBetriebsart": 0}
+```
+
+- `0` = on (the pump runs continuously), `1` = off, `2` = timer program (“Ein”, “Aus”, “Uhrzeit” on the display).
+- **The web app never sends this.** It leaves the mode to the controller's display. The controller accepts the write
+  anyway: verified on a real controller on 2026-12-30, the display followed.
+- Confirmed within about 0.3 s. The pump starts or stops about 2.5–3 s later, as when the mode is changed on the
+  display. See [behavior.md](behavior.md#filter-mode).
+- *(Inferred from the display:* changing to `1` resets `FilterpumpeVoruebergehendSchalten` to `0`; seen when switching
+  on the display, the write was tested with the override already at `0`.)
+- “Aus” stops filtering, and the heating only runs while the pump runs. Do not leave a pool in use switched off.
 
 ## Cover
 
@@ -151,6 +167,6 @@ A leak alarm closed the Aqua Stop valve for a reason. Let a person decide to ack
 ## Other datapoints
 
 The web app builds every command as `{"m_" + datapoint: value}`, so the controller might accept writes to datapoints
-the web app never writes, such as `pHSoll`, `RedoxSoll`, `ChlorSoll`, `FilterLaufzeiten` or `FilterBetriebsart`.
-**This is untested.** Such writes could change the water chemistry or the filter program, which the web app
+the web app never writes, such as `pHSoll`, `RedoxSoll`, `ChlorSoll` or `FilterLaufzeiten`. It accepted
+[`FilterBetriebsart`](#filter-mode); **the others are untested.** Such writes could change the water chemistry or the filter program, which the web app
 deliberately leaves to the controller's own display. Do not try them on a pool people use.

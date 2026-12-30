@@ -77,7 +77,7 @@ Then the controller reset it and started the pump:
 
 ## Filter mode
 
-The filter mode (`FilterBetriebsart`) is set on the controller's display: “Ein” (`0`), “Aus” (`1`) or “Uhrzeit”
+The filter mode (`FilterBetriebsart`) is set on the controller's display or [by a write](commands.md#filter-mode): “Ein” (`0`), “Aus” (`1`) or “Uhrzeit”
 (`2`, timer program). Recorded on 2026-12-08 on a real controller, starting in mode `2` with the pump running
 temporarily on (`FilterpumpeVoruebergehendSchalten` `1`), outside the program's windows:
 
@@ -97,6 +97,22 @@ temporarily on (`FilterpumpeVoruebergehendSchalten` `1`), outside the program's 
 - `HeizungEin` turned off together with the pump. After the two other pump starts that morning it turned on again
   after about 1 and 5 minutes; during the 26 s in mode `0` it did not.
   *(Inferred:* the heating only runs while the pump runs.)
+
+Written by a client on 2026-12-30, on a real controller in mode `2` with the pump off (no window active) and the
+override at `0`. The display showed each new mode:
+
+| Time | Sent | Reported |
+|---|---|---|
+| 14:09:05.0 | `{"m_FilterBetriebsart": 0}` | |
+| +0.2 s | | `{"m_FilterBetriebsart": 0}` |
+| +2.8 s | | `{"m_SbEin": true, "m_FilteranlageBetrieb": true}` |
+| +3.5 s | | valid water values |
+| 14:09:50.4 | `{"m_FilterBetriebsart": 2}` | |
+| +0.2 s | | `{"m_FilterBetriebsart": 2}` |
+| +2.5 s | | `{"m_SbEin": false, "m_FilteranlageBetrieb": false}`, then `WasserwerteGueltig` `false` |
+| later | `{"m_FilterBetriebsart": 1}` | `{"m_FilterBetriebsart": 1}` after 0.3 s, nothing else (the pump was off; display not checked) |
+
+- The controller reacts to a written mode exactly as to the display.
 
 Not yet recorded: what the controller does with a write of `FilterpumpeVoruebergehendSchalten` in mode `0` or
 `1` (the web app does not send one), and whether mode `0` ends by itself.
