@@ -110,7 +110,7 @@ override at `0`. The display showed each new mode:
 | 14:09:50.4 | `{"m_FilterBetriebsart": 2}` | |
 | +0.2 s | | `{"m_FilterBetriebsart": 2}` |
 | +2.5 s | | `{"m_SbEin": false, "m_FilteranlageBetrieb": false}`, then `WasserwerteGueltig` `false` |
-| later | `{"m_FilterBetriebsart": 1}` | `{"m_FilterBetriebsart": 1}` after 0.3 s, nothing else (the pump was off; display not checked) |
+| later | `{"m_FilterBetriebsart": 1}` | `{"m_FilterBetriebsart": 1}` after 0.3 s, nothing else (the pump was off) |
 
 - The controller reacts to a written mode exactly as to the display.
 

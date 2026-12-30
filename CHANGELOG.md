@@ -4,6 +4,10 @@ Changes to the documented API knowledge, following [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Changed
+
+- Filter mode write: the display also showed “Aus” after `{"m_FilterBetriebsart": 1}`.
+
 ## [0.6.0] - 2026-12-30
 
 ### Added
